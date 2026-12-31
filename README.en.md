@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.svg" width="100%" alt="motion-cena: from text to MP4, with the speech setting the timing">
+  <img src="docs/banner.en.svg" width="100%" alt="motion-cena: you send the idea, the voice sets the timing">
 </p>
 
 <p align="center">
@@ -7,11 +7,11 @@
 </p>
 
 <p align="center">
-  <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-f2b33d?style=flat-square&labelColor=0f1012">
-  <img alt="HyperFrames engine" src="https://img.shields.io/badge/engine-HyperFrames%20%2B%20GSAP-f2efe8?style=flat-square&labelColor=0f1012">
-  <img alt="Agents" src="https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Antigravity%20%C2%B7%20Grok%20Build%20%C2%B7%20Copilot-f2efe8?style=flat-square&labelColor=0f1012">
-  <img alt="No key required" src="https://img.shields.io/badge/API%20key-optional-6fbf73?style=flat-square&labelColor=0f1012">
-  <a href="https://github.com/eusilvio/motion-cena/actions/workflows/ci.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/eusilvio/motion-cena/ci.yml?branch=main&style=flat-square&label=tests&labelColor=0f1012"></a>
+  <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-f4f4f2?style=flat-square&labelColor=000000">
+  <img alt="HyperFrames engine" src="https://img.shields.io/badge/engine-HyperFrames%20%2B%20GSAP-f4f4f2?style=flat-square&labelColor=000000">
+  <img alt="Agents" src="https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Antigravity%20%C2%B7%20Grok%20Build%20%C2%B7%20Copilot-f4f4f2?style=flat-square&labelColor=000000">
+  <img alt="No key required" src="https://img.shields.io/badge/API%20key-optional-5fd694?style=flat-square&labelColor=000000">
+  <a href="https://github.com/eusilvio/motion-cena/actions/workflows/ci.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/eusilvio/motion-cena/ci.yml?branch=main&style=flat-square&label=tests&labelColor=000000"></a>
 </p>
 
 <p align="center">

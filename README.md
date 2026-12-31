@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.svg" width="100%" alt="motion-cena: do texto ao MP4, com a fala mandando no tempo">
+  <img src="docs/banner.svg" width="100%" alt="motion-cena: você manda a ideia, a fala manda no tempo">
 </p>
 
 <p align="center">
@@ -7,11 +7,11 @@
 </p>
 
 <p align="center">
-  <img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-f2b33d?style=flat-square&labelColor=0f1012">
-  <img alt="Motor HyperFrames" src="https://img.shields.io/badge/motor-HyperFrames%20%2B%20GSAP-f2efe8?style=flat-square&labelColor=0f1012">
-  <img alt="Agentes" src="https://img.shields.io/badge/agentes-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Antigravity%20%C2%B7%20Grok%20Build%20%C2%B7%20Copilot-f2efe8?style=flat-square&labelColor=0f1012">
-  <img alt="Sem chave obrigatória" src="https://img.shields.io/badge/chave%20de%20API-opcional-6fbf73?style=flat-square&labelColor=0f1012">
-  <a href="https://github.com/eusilvio/motion-cena/actions/workflows/ci.yml"><img alt="Testes" src="https://img.shields.io/github/actions/workflow/status/eusilvio/motion-cena/ci.yml?branch=main&style=flat-square&label=testes&labelColor=0f1012"></a>
+  <img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-f4f4f2?style=flat-square&labelColor=000000">
+  <img alt="Motor HyperFrames" src="https://img.shields.io/badge/motor-HyperFrames%20%2B%20GSAP-f4f4f2?style=flat-square&labelColor=000000">
+  <img alt="Agentes" src="https://img.shields.io/badge/agentes-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Antigravity%20%C2%B7%20Grok%20Build%20%C2%B7%20Copilot-f4f4f2?style=flat-square&labelColor=000000">
+  <img alt="Sem chave obrigatória" src="https://img.shields.io/badge/chave%20de%20API-opcional-5fd694?style=flat-square&labelColor=000000">
+  <a href="https://github.com/eusilvio/motion-cena/actions/workflows/ci.yml"><img alt="Testes" src="https://img.shields.io/github/actions/workflow/status/eusilvio/motion-cena/ci.yml?branch=main&style=flat-square&label=testes&labelColor=000000"></a>
 </p>
 
 <p align="center">
