@@ -8,10 +8,12 @@ import "./custom.css";
 const HomeLanding = defineAsyncComponent(() => import("./components/HomeLanding.vue"));
 const EffectsExplorer = defineAsyncComponent(() => import("./components/EffectsExplorer.vue"));
 const SafeZonePlayground = defineAsyncComponent(() => import("./components/SafeZonePlayground.vue"));
+const AgentLogos = defineAsyncComponent(() => import("./components/agents/AgentLogos.vue"));
 
 export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
+    app.component("AgentLogos", AgentLogos);
     app.component("HomeLanding", HomeLanding);
     app.component("EffectsExplorer", EffectsExplorer);
     app.component("SafeZonePlayground", SafeZonePlayground);

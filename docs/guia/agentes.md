@@ -7,6 +7,8 @@ description: Como o motion-cena funciona em qualquer agente de código, os arqui
 
 O pipeline é texto e linha de comando. Qualquer agente que lê arquivos e roda comandos no terminal consegue dirigir: Claude Code, Codex, Antigravity, Cursor, GitHub Copilot, OpenCode, Windsurf, Gemini CLI e outros.
 
+<AgentLogos />
+
 ## Por onde cada agente entra
 
 | Arquivo | Para quem |

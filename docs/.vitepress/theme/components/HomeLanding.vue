@@ -7,6 +7,8 @@ import PipelineSteps from "./landing/PipelineSteps.vue";
 import TeaserLinks from "./landing/TeaserLinks.vue";
 import CostTimes from "./landing/CostTimes.vue";
 import CopyButton from "./landing/CopyButton.vue";
+import BrandMark from "./agents/BrandMark.vue";
+import { agentLogo } from "./agents/agents";
 import "./landing/landing.css";
 
 const props = defineProps<{ locale?: Locale }>();
@@ -118,7 +120,7 @@ const cloneParts = computed(() => c.value.hero.clone.split(/(?<= )|(?<=github\.c
             <span v-if="r.note" class="cr-note">{{ r.note }}</span>
           </dt>
           <dd>
-            <span v-for="n in r.names" :key="n" class="cr-name">{{ n }}</span>
+            <span v-for="n in r.names" :key="n" class="cr-name"><BrandMark v-if="agentLogo(n)" :name="agentLogo(n)!" />{{ n }}</span>
           </dd>
         </div>
       </dl>
@@ -315,6 +317,9 @@ const cloneParts = computed(() => c.value.hero.clone.split(/(?<= )|(?<=github\.c
   margin: 0;
 }
 .cr-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
   font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
   font-weight: 500;
   line-height: 1.3;

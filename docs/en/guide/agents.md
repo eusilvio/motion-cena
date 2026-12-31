@@ -7,6 +7,8 @@ description: How motion-cena works with any coding agent, the entry files and wh
 
 The pipeline is text and the command line. Any agent that reads files and runs terminal commands can direct it: Claude Code, Codex, Antigravity, Cursor, GitHub Copilot, OpenCode, Windsurf, Gemini CLI and others.
 
+<AgentLogos />
+
 ## Where each agent comes in
 
 | File | For |
