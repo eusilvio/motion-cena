@@ -4,7 +4,7 @@
  */
 export type Locale = "pt" | "en";
 
-const familiesPt: Record<string, string> = {
+export const familiesPt: Record<string, string> = {
   "entradas-suaves": "Entradas suaves",
   "entradas-impacto": "Entradas de impacto",
   saidas: "Saídas",
@@ -23,7 +23,7 @@ const familiesPt: Record<string, string> = {
   "mascaras-composicao": "Máscaras e composição",
 };
 
-const familiesEn: Record<string, string> = {
+export const familiesEn: Record<string, string> = {
   "entradas-suaves": "Soft entrances",
   "entradas-impacto": "Impact entrances",
   saidas: "Exits",

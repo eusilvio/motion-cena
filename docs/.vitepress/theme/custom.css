@@ -1,24 +1,21 @@
 /*
- * motion-cena design tokens. The site borrows the language of an edit suite:
- * graphite surfaces, tungsten amber only for time (playhead, active clip, links),
- * safe-zone red only for "this is under the app's buttons", paper white for text.
+ * motion-cena design tokens. The site is a dark screening room: pure black, hairlines, gray
+ * text that the light reaches last. Titles are serif like opening credits. Tungsten amber only
+ * for time (playhead, clip that is playing), safe-zone red only for "this is under the app's
+ * buttons". The light theme is the printed script: the same grays, inverted.
  * Components use the --mc-* tokens; the --vp-* overrides map VitePress onto them.
  */
 :root {
-  --mc-graphite: #0f1012;
-  --mc-graphite-2: #17191c;
-  --mc-graphite-3: #22252a;
-  --mc-rule: #2e3238;
-  --mc-paper: #f2efe8;
-  --mc-paper-dim: #a9a49a;
   --mc-tungsten: #f2b33d;
   --mc-tungsten-deep: #9a6a12;
   --mc-zone: #e5484d;
-  --mc-ok: #6fbf73;
+  --mc-ok: #5fd694;
 
-  --mc-font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --mc-font-title: "Instrument Serif", Georgia, "Times New Roman", serif;
   --mc-font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mc-font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+  /* only inside video frames: what the pipeline puts on screen, never the site's own titles */
+  --mc-font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
 
   /* type scale (minor third, 16 px base) */
   --mc-step--1: 0.833rem;
@@ -30,78 +27,190 @@
   --mc-step-5: clamp(3rem, 8vw, 6.2rem);
 
   --mc-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --mc-radius-clip: 3px; /* timeline clips */
-  --mc-radius-frame: 14px; /* phone frames, stages */
+  --mc-radius-clip: 6px; /* timeline clips */
+  --mc-radius-frame: 18px; /* phone frames, stages */
 
   --vp-font-family-base: var(--mc-font-body);
   --vp-font-family-mono: var(--mc-font-mono);
 }
 
-/* light = the printed script: cool white, ink, amber darkened for contrast */
+/* light = the printed script */
 :root {
-  --vp-c-bg: #fbfaf8;
-  --vp-c-bg-alt: #f1efea;
-  --vp-c-bg-soft: #ebe8e1;
-  --vp-c-text-1: #16171a;
-  --vp-c-text-2: #4a4c52;
-  --vp-c-brand-1: #8a5a08;
-  --vp-c-brand-2: #a86e0c;
-  --vp-c-brand-3: #c9861a;
-  --vp-c-brand-soft: rgba(242, 179, 61, 0.18);
-  --vp-c-divider: #dedad2;
+  --mc-fade: linear-gradient(100deg, #0a0a0a 35%, #757575 100%);
+  --mc-glass: linear-gradient(#fff, #f3f3f3);
+  --mc-glass-edge: #cfcfcf;
+  --mc-panel: #fafafa;
+
+  --vp-c-bg: #fff;
+  --vp-c-bg-alt: #fafafa;
+  --vp-c-bg-elv: #fff;
+  --vp-c-bg-soft: #f4f4f4;
+  --vp-c-text-1: #111;
+  --vp-c-text-2: #4c4c4c;
+  --vp-c-text-3: #6c6c6c;
+  --vp-c-brand-1: #111;
+  --vp-c-brand-2: #333;
+  --vp-c-brand-3: #111;
+  --vp-c-brand-soft: rgba(0, 0, 0, 0.07);
+  --vp-c-divider: #e4e4e4;
+  --vp-c-gutter: #e4e4e4;
+  --vp-c-border: #cfcfcf;
+  --vp-code-color: #111;
+  --vp-code-block-bg: #fafafa;
+  --vp-sidebar-bg-color: #fff;
 }
 
 .dark {
-  --vp-c-bg: var(--mc-graphite);
-  --vp-c-bg-alt: #0b0c0d;
-  --vp-c-bg-soft: var(--mc-graphite-2);
-  --vp-c-bg-elv: var(--mc-graphite-2);
-  --vp-c-text-1: var(--mc-paper);
-  --vp-c-text-2: var(--mc-paper-dim);
-  --vp-c-text-3: #6f6b64;
-  --vp-c-brand-1: var(--mc-tungsten);
-  --vp-c-brand-2: #f5c463;
-  --vp-c-brand-3: var(--mc-tungsten-deep);
-  --vp-c-brand-soft: rgba(242, 179, 61, 0.14);
-  --vp-c-divider: var(--mc-rule);
-  --vp-c-gutter: #08090a;
-  --vp-code-block-bg: #121417;
+  --mc-fade: linear-gradient(100deg, #fff 35%, #8d8d8d 100%);
+  --mc-glass: linear-gradient(#232323, #101010);
+  --mc-glass-edge: #3a3a3a;
+  --mc-panel: linear-gradient(#0c0c0c, #030303);
+
+  --vp-c-bg: #000;
+  --vp-c-bg-alt: #000;
+  --vp-c-bg-elv: #0c0c0c;
+  --vp-c-bg-soft: #101010;
+  --vp-c-text-1: #f4f4f2;
+  --vp-c-text-2: #b0b0b0;
+  --vp-c-text-3: #8c8c8c;
+  --vp-c-brand-1: #fff;
+  --vp-c-brand-2: #d6d6d6;
+  --vp-c-brand-3: #f4f4f2;
+  --vp-c-brand-soft: rgba(255, 255, 255, 0.1);
+  --vp-c-divider: #222;
+  --vp-c-gutter: #1c1c1c;
+  --vp-c-border: #3a3a3a;
+  --vp-code-color: #f4f4f2;
+  --vp-code-block-bg: #080808;
+  --vp-sidebar-bg-color: #000;
 }
 
-/* headings: title-card condensed display, sentence case, no tracking tricks */
-.vp-doc h1,
-.vp-doc h2 {
-  font-family: var(--mc-font-display);
-  font-weight: 400;
-  letter-spacing: 0.005em;
-  line-height: 1.05;
-}
+/* titles: serif for the page, a quiet sans for what is inside it */
 .vp-doc h1 {
-  font-size: var(--mc-step-4);
+  padding-bottom: 0.12em;
+  font: 400 clamp(2.9rem, 2rem + 3vw, 4.25rem) / 1 var(--mc-font-title);
+  letter-spacing: -0.02em;
+  background: var(--mc-fade);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-wrap: balance;
 }
 .vp-doc h2 {
-  font-size: var(--mc-step-3);
+  margin-top: 4rem;
+  padding-top: 0;
   border-top: 0;
-  margin-top: 3rem;
+  font-size: var(--mc-step-3);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 .vp-doc h3 {
-  font-weight: 650;
+  font-size: var(--mc-step-1);
+  font-weight: 500;
+  letter-spacing: -0.015em;
 }
 .vp-doc p,
 .vp-doc li {
   max-width: 72ch;
 }
 
+/* links: the text stays white, the underline is what says "link" */
+.vp-doc a {
+  font-weight: 500;
+  color: var(--vp-c-text-1);
+  text-decoration-color: var(--vp-c-text-3);
+  text-underline-offset: 4px;
+}
+.vp-doc a:hover {
+  color: var(--vp-c-text-1);
+  text-decoration-color: currentColor;
+}
+
+/* code, tables, notes and pagination: the same hairline panel */
+.vp-doc div[class*="language-"],
+.vp-doc .custom-block,
+.pager-link.pager-link {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 14px;
+}
+.vp-doc .custom-block {
+  background: var(--mc-panel);
+  color: var(--vp-c-text-2);
+}
+.vp-doc .custom-block .custom-block-title {
+  font-weight: 500;
+  color: var(--vp-c-text-1);
+}
+.vp-doc .custom-block.warning .custom-block-title {
+  color: var(--vp-c-warning-1);
+}
+.vp-doc .custom-block.danger .custom-block-title {
+  color: var(--vp-c-danger-1);
+}
+.vp-doc :not(pre) > code {
+  border-radius: 6px;
+}
+.vp-doc tr,
+.vp-doc tr:nth-child(2n) {
+  background: none;
+}
+.vp-doc th,
+.vp-doc td {
+  border-width: 0 0 1px;
+  padding: 12px 16px 12px 0;
+}
+.vp-doc th {
+  background: none;
+  font-weight: 500;
+  color: var(--vp-c-text-3);
+}
+.vp-doc p > img {
+  margin-top: 28px;
+  border-radius: 14px;
+}
+/* on a phone VitePress runs code blocks edge to edge */
+@media (max-width: 639px) {
+  .vp-doc > div > div[class*="language-"] {
+    border-inline: 0;
+    border-radius: 0;
+  }
+}
+
+/* frame of the site: hairlines instead of filled bars */
 .VPNavBarTitle .title {
-  font-family: var(--mc-font-display);
-  font-weight: 400;
-  font-size: 1.35rem;
-  letter-spacing: 0.01em;
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+}
+.VPNavBarMenuLink.VPNavBarMenuLink {
+  color: var(--vp-c-text-2);
+}
+.VPNavBarMenuLink.VPNavBarMenuLink:hover,
+.VPNavBarMenuLink.VPNavBarMenuLink.active {
+  color: var(--vp-c-text-1);
+}
+.VPSidebar.VPSidebar {
+  border-right: 1px solid var(--vp-c-divider);
+}
+.VPSidebarItem.level-0 > .item > .text {
+  font-weight: 500;
+  color: var(--vp-c-text-3);
+}
+.DocSearch-Button.DocSearch-Button {
+  background: transparent;
+}
+@media (min-width: 768px) {
+  .DocSearch-Button.DocSearch-Button {
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 12px;
+  }
 }
 
 /* visible keyboard focus everywhere */
 :focus-visible {
-  outline: 2px solid var(--vp-c-brand-1);
+  outline: 2px solid var(--mc-tungsten);
   outline-offset: 2px;
 }
 

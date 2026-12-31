@@ -100,21 +100,21 @@ export default defineConfig({
   title: "motion-cena",
   base: BASE,
   cleanUrls: true,
-  appearance: "dark", // an edit suite: dark first, light available
+  appearance: "dark", // a screening room: dark first, light available
   lastUpdated: true,
   // README assets live next to the site sources; package files are not pages.
   srcExclude: ["README.md", "node_modules/**"],
 
   head: [
     ["link", { rel: "icon", type: "image/svg+xml", href: `${BASE}favicon.svg` }],
-    ["meta", { name: "theme-color", content: "#0f1012" }],
+    ["meta", { name: "theme-color", content: "#000000" }],
     ["link", { rel: "preconnect", href: "https://fonts.googleapis.com" }],
     ["link", { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" }],
     [
       "link",
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500;700&display=swap",
       },
     ],
     ["meta", { property: "og:type", content: "website" }],

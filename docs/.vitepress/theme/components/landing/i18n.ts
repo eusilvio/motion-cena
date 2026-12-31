@@ -1,6 +1,6 @@
 /**
  * Every string the landing shows, one dictionary per locale.
- * Facts and numbers come from README.md / README.en.md; the hero sentence and the
+ * Facts and numbers come from README.md / README.en.md; the demo sentence and the
  * pipeline excerpts are synthetic examples written for this page.
  */
 export type Locale = "pt" | "en";
@@ -11,25 +11,11 @@ export interface HeroWord {
   s: number;
   e: number;
 }
-export interface HeroScene {
-  id: string;
-  label: string;
-  start: number;
-  end: number;
-  /** word indices per line; `big` = the oversized last line */
-  lines: { words: number[]; big?: boolean }[];
-}
-export type HeroEffect = "slam" | "stagger" | "highlight" | "punch zoom";
-export interface HeroAnchor {
-  word: number;
-  effect: HeroEffect;
-  /** how long the effect runs, for the marker's "firing" state */
-  dur: number;
-}
-export interface HeroSfx {
-  type: "pop" | "whoosh" | "tick" | "riser" | "impact";
-  s: number;
-  e: number;
+/** a request, a short name for its tab and what comes out of it */
+export interface AskItem {
+  tab: string;
+  ask: string;
+  out: string[];
 }
 
 export interface PipelineStep {
@@ -61,68 +47,54 @@ const pt = {
   lang: "pt-BR",
   decimal: ",",
   hero: {
-    title: ["Você manda a ideia.", "A fala manda no tempo."],
-    lead: "Um agente de código escreve o roteiro, grava a locução, anima cada cena no quadro em que a palavra é dita e entrega o MP4 pronto pra postar.",
+    title: "Você manda a ideia. A fala manda no tempo.",
+    lead: "Um agente de código escreve o roteiro, grava a locução, anima cada cena na palavra dita e entrega o MP4 pronto pra postar.",
     clone: CLONE,
+    cloneButton: "Copiar git clone",
     copy: "Copiar",
     copied: "Copiado",
-    copyLabel: "Copiar o comando git clone",
     guide: "Ler o guia",
+    agents: "Dirige com o agente que você já usa",
+    srStage: "Demonstração sem som: um vídeo vertical sobre juros compostos, em que cada efeito dispara na palavra a que está preso.",
+  },
+
+  /** the compound interest video: 1.000 at 1% a month for 60 months is 1.816,70 */
+  demo: {
+    title: "A voz vem antes. A animação obedece.",
+    lead: "Cada palavra ganha um timestamp e cada ênfase dispara no quadro em que ela é dita. Arraste o cursor: o vídeo do topo acompanha.",
     suiteLabel: "Demonstração: timeline ancorada na fala",
-    tracks: { voice: "voz", scene: "cena", emphasis: "ênfase", sfx: "efeito" },
+    wordsLabel: "Palavras da locução",
     play: "Reproduzir",
     pause: "Pausar",
-    playhead: "Cursor de tempo",
-    wordsLabel: "Palavras da locução",
-    frameLabel: "quadro",
-    caption:
-      "Cada ênfase está presa a uma palavra da locução. Arraste o cursor de tempo ou clique numa palavra: o mesmo instante mostra sempre o mesmo quadro, como no render.",
-    srStage:
-      "Demonstração sem som. A frase aparece palavra por palavra no tempo da locução, e cada efeito dispara na palavra a que está preso.",
-    duration: 8,
+    playhead: "Cursor de tempo, em quadros",
+    start: "início",
+    frame: "quadro",
+    effect: "efeito",
+    currency: "R$ ",
+    thousands: ".",
+    month: "mês",
+    rate: "1%",
+    perMonth: "ao mês",
+    becomes: "viram",
+    after: "60 meses a 1%",
+    scenes: ["Saldo parado", "1% ao mês", "Cinco anos depois"],
     words: [
-      { w: "A", s: 0.24, e: 0.34 },
-      { w: "locução", s: 0.36, e: 0.92 },
-      { w: "sai", s: 0.96, e: 1.18 },
-      { w: "antes", s: 1.2, e: 1.52 },
-      { w: "da", s: 1.54, e: 1.64 },
-      { w: "animação.", s: 1.66, e: 2.3 },
-      { w: "Cada", s: 2.64, e: 2.9 },
-      { w: "palavra", s: 2.92, e: 3.36 },
-      { w: "ganha", s: 3.38, e: 3.7 },
-      { w: "um", s: 3.72, e: 3.82 },
-      { w: "timestamp.", s: 3.84, e: 4.56 },
-      { w: "A", s: 4.9, e: 4.98 },
-      { w: "ênfase", s: 5.0, e: 5.46 },
-      { w: "dispara", s: 5.48, e: 5.94 },
-      { w: "no", s: 5.96, e: 6.06 },
-      { w: "quadro", s: 6.08, e: 6.44 },
-      { w: "exato.", s: 6.46, e: 7.1 },
+      { w: "Mil", s: 0.2, e: 0.48 },
+      { w: "reais", s: 0.5, e: 0.92 },
+      { w: "parados", s: 0.96, e: 1.5 },
+      { w: "continuam", s: 1.54, e: 2.08 },
+      { w: "mil", s: 2.1, e: 2.32 },
+      { w: "reais.", s: 2.34, e: 2.78 },
+      { w: "A", s: 3.02, e: 3.12 },
+      { w: "1%", s: 3.14, e: 3.68 },
+      { w: "ao", s: 3.7, e: 3.82 },
+      { w: "mês,", s: 3.84, e: 4.2 },
+      { w: "em", s: 4.42, e: 4.52 },
+      { w: "cinco", s: 4.54, e: 4.92 },
+      { w: "anos,", s: 4.94, e: 5.46 },
+      { w: "viram", s: 5.95, e: 6.32 },
+      { w: "1.817.", s: 6.35, e: 7.7 },
     ] as HeroWord[],
-    scenes: [
-      { id: "s1", label: "s1 locução", start: 0, end: 2.5, lines: [{ words: [0, 1] }, { words: [2, 3, 4] }, { words: [5] }] },
-      { id: "s2", label: "s2 timestamp", start: 2.5, end: 4.74, lines: [{ words: [6, 7] }, { words: [8, 9] }, { words: [10] }] },
-      {
-        id: "s3",
-        label: "s3 quadro exato",
-        start: 4.74,
-        end: 8,
-        lines: [{ words: [11, 12] }, { words: [13, 14] }, { words: [15] }, { words: [16], big: true }],
-      },
-    ] as HeroScene[],
-    anchors: [
-      { word: 1, effect: "slam", dur: 0.5 },
-      { word: 10, effect: "stagger", dur: 0.55 },
-      { word: 12, effect: "highlight", dur: 0.4 },
-      { word: 16, effect: "punch zoom", dur: 0.65 },
-    ] as HeroAnchor[],
-    sfx: [
-      { type: "pop", s: 0.36, e: 0.5 },
-      { type: "whoosh", s: 2.25, e: 2.75 },
-      { type: "tick", s: 3.84, e: 3.94 },
-      { type: "riser", s: 4.89, e: 6.46 },
-      { type: "impact", s: 6.46, e: 6.8 },
-    ] as HeroSfx[],
   },
 
   examples: {
@@ -131,40 +103,47 @@ const pt = {
     link: "Ver a ideia e a narração de cada um",
   },
   ask: {
-    title: "Faz o pedido",
-    lead: "Fala com o agente como falaria com um editor. Pode escrever em qualquer idioma: o vídeo sai no idioma do pedido.",
-    colAsk: "Você pede",
-    colGet: "Sai",
-    rows: [
-      [
-        "Faz um reels de 30 s explicando juros compostos. Pesquisa os fatos.",
-        "pesquisa com fonte, roteiro com 3 hooks, locução, animação e o MP4 de Reels e TikTok",
-      ],
-      [
-        "Transforma esse PDF num vídeo de dados no estilo do meu site.",
-        "os melhores números do relatório, com a página de origem, nas cores e fontes do site",
-      ],
-      [
-        "Analisa o app em ../loja e faz um vídeo de 40 s do produto.",
-        "fatos, telas e marca tirados do próprio código, sem ler .env nem dado de produção",
-      ],
-      [
-        "Anima em cima desse vídeo em que eu falo, com legenda palavra por palavra.",
-        "a sua gravação como base, com legenda, palavra-chave e cards no ritmo da fala",
-      ],
-      ["Faz em carrossel de 7 slides.", "capa com gancho, um slide por ideia, PNG por slide, legenda e texto alternativo"],
-      [
-        "Título entra com slide in em 0,4 s ease out, benefícios com stagger de 0,15 s.",
-        "exatamente isso: o dicionário traduz cada termo em código",
-      ],
-    ] as [string, string][],
+    title: "Fala como falaria com um editor",
+    lead: "Em qualquer idioma. O vídeo sai no idioma do pedido.",
+    items: [
+      {
+        tab: "Um tema",
+        ask: "Faz um reels de 30 s explicando juros compostos. Pesquisa os fatos.",
+        out: ["Pesquisa com fonte", "Roteiro com 3 hooks", "Locução e animação", "MP4 de Reels e TikTok"],
+      },
+      {
+        tab: "Um PDF",
+        ask: "Transforma esse PDF num vídeo de dados no estilo do meu site.",
+        out: ["Os melhores números do relatório", "A página de origem de cada um", "As cores e fontes do site"],
+      },
+      {
+        tab: "O código do app",
+        ask: "Analisa o app em ../loja e faz um vídeo de 40 s do produto.",
+        out: ["Fatos, telas e marca tirados do código", "Sem ler .env", "Sem ler dado de produção"],
+      },
+      {
+        tab: "Sua gravação",
+        ask: "Anima em cima desse vídeo em que eu falo, com legenda palavra por palavra.",
+        out: ["A sua gravação como base", "Legenda e palavra-chave", "Cards no ritmo da fala"],
+      },
+      {
+        tab: "Um carrossel",
+        ask: "Faz em carrossel de 7 slides.",
+        out: ["Capa com gancho", "Um slide por ideia", "PNG por slide", "Legenda e texto alternativo"],
+      },
+      {
+        tab: "Um efeito exato",
+        ask: "Título entra com slide in em 0,4 s ease out, benefícios com stagger de 0,15 s.",
+        out: ["Exatamente isso", "O dicionário traduz cada termo em código"],
+      },
+    ] as AskItem[],
     iterate: "Depois é iterar:",
     iterations: ["troca pelo hook B", "tira a música", "divide em 3 stories", "faz a versão pro YouTube"],
   },
 
   pipeline: {
-    title: "Do pedido ao MP4",
-    lead: "Cada etapa grava um arquivo em projects/<slug>/. Dá para parar, revisar e pedir só o pedaço que mudou. Abaixo, o pedido de juros compostos etapa por etapa.",
+    title: "Do pedido ao MP4, tudo aberto",
+    lead: "São 14 etapas, gravadas em projects/<slug>/. Dá para parar, revisar e pedir só o pedaço que mudou.",
     phases: ["direção", "revisão", "produção", "entrega"],
     listLabel: "Etapas do pipeline",
     noFile: "nenhum arquivo novo",
@@ -411,24 +390,46 @@ RESULT: PASS (now review the images)`,
     ] as PipelineStep[],
   },
 
-  teaser: {
-    effectsTitle: "Um dicionário para pedir movimento",
-    effectsBody:
-      "São 44 efeitos curados, renderizados pelo próprio pipeline, e um catálogo de 388 em 16 famílias. Cada um tem duração, ease e código GSAP seguro para render. Para pedir: efeito, duração, ease e alvo.",
-    effectsLink: "Abrir o explorador de efeitos",
-    videoPlay: "Ver a demo",
-    videoNote: "26 efeitos da parte 2 do dicionário, 70 s, sem som",
-    zoneTitle: "Nada fica embaixo dos botões",
-    zoneBody:
-      "Um medidor percorre o vídeo a cada quarto de segundo e reprova texto, card ou logo que entra na área da interface do Reels, TikTok ou Shorts.",
-    zoneLink: "Testar a zona segura",
-    zoneEdges: { top: "topo", bottom: "base", left: "esq.", right: "dir." },
-    zoneCard: "R$ 1.817",
-    zoneError: "ERRO",
+  /** {total}, {curated} and {families} are filled from the dictionary itself at build time */
+  effects: {
+    title: "{total} jeitos de pedir movimento",
+    lead: "São {families} famílias, com {curated} efeitos curados. Cada um tem duração, ease e código GSAP seguro para render.",
+    link: "Abrir o explorador de efeitos",
+    /** one request per tile of the wall, by effect id */
+    asks: {
+      slam: "Título entra com slam em 0,22 s, power4.out, na palavra “agora”.",
+      typewriter: "Escreve o comando com typewriter em 1,05 s.",
+      highlight: "Marca a palavra-chave com highlight em 0,4 s, power2.out.",
+      stagger: "Benefícios entram com stagger, 0,4 s cada, power3.out.",
+      glitch: "Troca de cena com glitch de 0,3 s.",
+      "squash-stretch": "O ponto quica com squash & stretch em 1,03 s.",
+      "draw-on": "A curva aparece com draw-on em 1 s, power2.inOut.",
+      morph: "O círculo vira card com morph em 0,6 s, power3.inOut.",
+      "bar-grow": "As barras sobem com bar grow em 0,8 s, power3.out.",
+      iris: "Abre a próxima cena com iris em 0,6 s, power3.inOut.",
+      "whip-pan": "Do antes para o depois com whip pan em 0,35 s.",
+      "blur-in": "Subtítulo entra com blur in em 0,5 s, power2.out.",
+    } as Record<string, string>,
+    samples: { slam: "AGORA", type: "digitando", mark: "marca", stagger: "UM A UM", glitch: "ERRO", iris: "corta", before: "antes", after: "depois", blur: "foco" },
+  },
+
+  zone: {
+    title: "Nada fica embaixo dos botões",
+    lead: "Um medidor percorre o vídeo a cada quarto de segundo e reprova texto, card ou logo que entra na área da interface do Reels, TikTok ou Shorts.",
+    slider: "Mova o card pela tela",
+    top: "topo",
+    bottom: "base",
+    card: "R$ 1.817",
+    pass: "Aprovado",
+    fail: "Reprovado",
+    passNote: "O card está livre da interface. Pode renderizar.",
+    topNote: "O card entra na faixa do topo. O render não sai.",
+    bottomNote: "O card fica embaixo da legenda e dos botões. O render não sai.",
+    link: "Testar a zona segura",
   },
 
   start: {
-    title: "Monta o set",
+    title: "Monta o set em três comandos",
     lead: "Precisa de Node 22+, FFmpeg, uv e um agente de código.",
     steps: [
       { label: "Clona o repositório", lines: [CLONE, "cd motion-cena"], note: "" },
@@ -446,7 +447,8 @@ RESULT: PASS (now review the images)`,
     copy: "Copiar",
     copied: "Copiado",
     copyStep: "Copiar os comandos do passo",
-    keys: "Sem chave nenhuma o pipeline roda inteiro: voz grátis pelo edge-tts e efeitos sonoros sintetizados na sua máquina. Com ELEVENLABS_API_KEY no .env.local, a voz sobe de nível e dá pra clonar a sua.",
+    keysTitle: "Sem chave de API",
+    keys: "O pipeline roda inteiro sem chave nenhuma: voz grátis pelo edge-tts e efeitos sonoros sintetizados na sua máquina. Com ELEVENLABS_API_KEY no .env.local, a voz sobe de nível e dá pra clonar a sua.",
     windowsTitle: "No Windows",
     windows:
       "Use o WSL 2: o pipeline roda inteiro, igual no Linux. O setup.ps1 prepara a pasta pelo PowerShell, mas no Windows nativo parte do fluxo não roda.",
@@ -457,16 +459,11 @@ RESULT: PASS (now review the images)`,
   },
 
   cost: {
-    title: "Quanto leva e quanto custa",
+    title: "Um reels em 42 minutos de agente",
     lead: "Números de produções reais feitas com este repositório no Claude Code (Opus 5.5), entre 20/10 e 04/11/2026, num notebook comum. Servem de ordem de grandeza: os seus vão variar.",
-    colPiece: "Peça",
     colTime: "Tempo do agente",
-    colTokens: "Tokens no total",
     colCost: "Custo equivalente na API",
-    colRender: "Render",
     legendFirst: "até a 1ª entrega",
-    legendTotal: "com os ajustes",
-    unit: "min",
     rows: [
       {
         piece: "Reels de 30 s a partir do código de um produto",
@@ -512,13 +509,7 @@ RESULT: PASS (now review the images)`,
   },
 
   agents: {
-    title: "Qualquer agente",
-    lead: "O pipeline é texto e linha de comando. Qualquer agente que lê arquivos e roda comandos no terminal consegue dirigir.",
-    rows: [
-      { file: "AGENTS.md", names: ["Codex", "Antigravity", "Grok Build", "GitHub Copilot", "OpenCode", "Devin Desktop"], note: "" },
-      { file: "CLAUDE.md", names: ["Claude Code"], note: "importa o AGENTS.md" },
-    ],
-    note: "Ferramenta que só existe num agente, como o Claude Design ou um conector MCP, é opcional: a skill sempre descreve o caminho que funciona em qualquer um.",
+    names: ["Claude Code", "Codex", "Antigravity", "Grok Build", "GitHub Copilot", "OpenCode", "Devin Desktop"],
     link: "Como cada agente lê o projeto",
   },
 
@@ -543,72 +534,57 @@ RESULT: PASS (now review the images)`,
 };
 
 export type LandingCopy = typeof pt;
-export type HeroCopy = LandingCopy["hero"];
+export type DemoCopy = LandingCopy["demo"];
 
 const en: LandingCopy = {
   lang: "en-US",
   decimal: ".",
   hero: {
-    title: ["You send the idea.", "The voice sets the timing."],
-    lead: "A coding agent writes the script, records the voiceover, animates each scene on the frame where the word is spoken and delivers the MP4 ready to post.",
+    title: "You send the idea. The voice sets the timing.",
+    lead: "A coding agent writes the script, records the voiceover, animates each scene on the spoken word and delivers the MP4 ready to post.",
     clone: CLONE,
+    cloneButton: "Copy git clone",
     copy: "Copy",
     copied: "Copied",
-    copyLabel: "Copy the git clone command",
     guide: "Read the guide",
+    agents: "Drive it with the agent you already use",
+    srStage: "Silent demo: a vertical video about compound interest, where each effect fires on the word it is pinned to.",
+  },
+
+  demo: {
+    title: "The voice comes first. The animation obeys.",
+    lead: "Every word gets a timestamp and every emphasis fires on the frame where it is spoken. Drag the playhead: the video at the top follows.",
     suiteLabel: "Demo: a timeline anchored to the speech",
-    tracks: { voice: "voice", scene: "scene", emphasis: "emphasis", sfx: "sfx" },
+    wordsLabel: "Voiceover words",
     play: "Play",
     pause: "Pause",
-    playhead: "Playhead",
-    wordsLabel: "Voiceover words",
-    frameLabel: "frame",
-    caption:
-      "Each emphasis is pinned to a word of the voiceover. Drag the playhead or click a word: the same instant always shows the same frame, as in the render.",
-    srStage:
-      "Silent demo. The sentence appears word by word in the timing of the voiceover, and each effect fires on the word it is pinned to.",
-    duration: 8,
+    playhead: "Playhead, in frames",
+    start: "start",
+    frame: "frame",
+    effect: "effect",
+    currency: "$",
+    thousands: ",",
+    month: "month",
+    rate: "1%",
+    perMonth: "a month",
+    becomes: "it’s",
+    after: "60 months at 1%",
+    scenes: ["Money sitting still", "1% a month", "Five years later"],
     words: [
-      { w: "The", s: 0.24, e: 0.36 },
-      { w: "voice", s: 0.38, e: 0.86 },
-      { w: "comes", s: 0.9, e: 1.24 },
-      { w: "first.", s: 1.26, e: 1.92 },
-      { w: "Every", s: 2.3, e: 2.58 },
-      { w: "word", s: 2.6, e: 2.92 },
-      { w: "gets", s: 2.94, e: 3.2 },
-      { w: "a", s: 3.22, e: 3.3 },
-      { w: "timestamp.", s: 3.32, e: 4.1 },
-      { w: "Each", s: 4.5, e: 4.72 },
-      { w: "emphasis", s: 4.74, e: 5.34 },
-      { w: "fires", s: 5.36, e: 5.7 },
-      { w: "on", s: 5.72, e: 5.82 },
-      { w: "the", s: 5.84, e: 5.94 },
-      { w: "exact", s: 5.96, e: 6.4 },
-      { w: "frame.", s: 6.42, e: 6.96 },
-    ],
-    scenes: [
-      { id: "s1", label: "s1 voice", start: 0, end: 2.12, lines: [{ words: [0, 1] }, { words: [2] }, { words: [3] }] },
-      { id: "s2", label: "s2 timestamp", start: 2.12, end: 4.32, lines: [{ words: [4, 5] }, { words: [6, 7] }, { words: [8] }] },
-      {
-        id: "s3",
-        label: "s3 exact frame",
-        start: 4.32,
-        end: 8,
-        lines: [{ words: [9] }, { words: [10] }, { words: [11, 12, 13] }, { words: [14], big: true }, { words: [15] }],
-      },
-    ],
-    anchors: [
-      { word: 1, effect: "slam", dur: 0.5 },
-      { word: 8, effect: "stagger", dur: 0.55 },
-      { word: 10, effect: "highlight", dur: 0.4 },
-      { word: 14, effect: "punch zoom", dur: 0.65 },
-    ],
-    sfx: [
-      { type: "pop", s: 0.38, e: 0.52 },
-      { type: "whoosh", s: 1.87, e: 2.37 },
-      { type: "tick", s: 3.32, e: 3.42 },
-      { type: "riser", s: 4.39, e: 5.96 },
-      { type: "impact", s: 5.96, e: 6.3 },
+      { w: "$1,000", s: 0.2, e: 0.92 },
+      { w: "sitting", s: 0.96, e: 1.24 },
+      { w: "still", s: 1.26, e: 1.5 },
+      { w: "stays", s: 1.54, e: 1.98 },
+      { w: "$1,000.", s: 2.0, e: 2.78 },
+      { w: "At", s: 3.0, e: 3.12 },
+      { w: "1%", s: 3.14, e: 3.68 },
+      { w: "a", s: 3.7, e: 3.78 },
+      { w: "month,", s: 3.8, e: 4.2 },
+      { w: "in", s: 4.42, e: 4.52 },
+      { w: "five", s: 4.54, e: 4.9 },
+      { w: "years,", s: 4.92, e: 5.46 },
+      { w: "it’s", s: 5.95, e: 6.32 },
+      { w: "$1,817.", s: 6.35, e: 7.7 },
     ],
   },
 
@@ -618,40 +594,47 @@ const en: LandingCopy = {
     link: "See the idea and narration behind each one",
   },
   ask: {
-    title: "Make the request",
-    lead: "Talk to the agent the way you would talk to a video editor. Write in any language: the video comes out in the language you wrote in.",
-    colAsk: "You ask",
-    colGet: "You get",
-    rows: [
-      [
-        "Make a 30 s Reels explaining compound interest. Research the facts.",
-        "sourced research, a script with 3 hooks, voiceover, animation and the MP4 for Reels and TikTok",
-      ],
-      [
-        "Turn this PDF into a data video in my website's style.",
-        "the best numbers from the report, with the source page, in the website's colors and fonts",
-      ],
-      [
-        "Analyze the app in ../loja and make a 40 s product video.",
-        "facts, screens and brand taken from the code itself, without reading .env or production data",
-      ],
-      [
-        "Animate over this video of me talking, with word-by-word captions.",
-        "your recording as the base, with captions, keywords and cards in the rhythm of the speech",
-      ],
-      ["Make it a 7-slide carousel.", "a cover with a hook, one slide per idea, a PNG per slide, post caption and alt text"],
-      [
-        "Title enters with a slide in, 0.4 s ease out, benefits with a 0.15 s stagger.",
-        "exactly that: the dictionary turns each term into code",
-      ],
+    title: "Talk to it like a video editor",
+    lead: "In any language. The video comes out in the language you wrote in.",
+    items: [
+      {
+        tab: "A topic",
+        ask: "Make a 30 s Reels explaining compound interest. Research the facts.",
+        out: ["Sourced research", "A script with 3 hooks", "Voiceover and animation", "The MP4 for Reels and TikTok"],
+      },
+      {
+        tab: "A PDF",
+        ask: "Turn this PDF into a data video in my website's style.",
+        out: ["The best numbers from the report", "The source page of each one", "Your website's colors and fonts"],
+      },
+      {
+        tab: "Your app's code",
+        ask: "Analyze the app in ../loja and make a 40 s product video.",
+        out: ["Facts, screens and brand from the code", "Without reading .env", "Without reading production data"],
+      },
+      {
+        tab: "Your recording",
+        ask: "Animate over this video of me talking, with word-by-word captions.",
+        out: ["Your recording as the base", "Captions and keywords", "Cards in the rhythm of the speech"],
+      },
+      {
+        tab: "A carousel",
+        ask: "Make it a 7-slide carousel.",
+        out: ["A cover with a hook", "One slide per idea", "A PNG per slide", "Post caption and alt text"],
+      },
+      {
+        tab: "An exact effect",
+        ask: "Title enters with a slide in, 0.4 s ease out, benefits with a 0.15 s stagger.",
+        out: ["Exactly that", "The dictionary turns each term into code"],
+      },
     ],
     iterate: "Then you iterate:",
     iterations: ["switch to hook B", "drop the music", "split it into 3 stories", "make the YouTube version"],
   },
 
   pipeline: {
-    title: "From request to MP4",
-    lead: "Every step writes a file in projects/<slug>/. You can stop, review and ask for only the part that changed. Below, the compound interest request, step by step.",
+    title: "From request to MP4, all in the open",
+    lead: "There are 14 steps, saved in projects/<slug>/. You can stop, review and ask for only the part that changed.",
     phases: ["direction", "review", "production", "delivery"],
     listLabel: "Pipeline steps",
     noFile: "no new file",
@@ -898,24 +881,44 @@ RESULT: PASS (now review the images)`,
     ],
   },
 
-  teaser: {
-    effectsTitle: "A dictionary for asking for motion",
-    effectsBody:
-      "There are 44 curated effects, rendered by the pipeline itself, and a catalog of 388 in 16 families. Each one has a duration, an ease and render-safe GSAP code. To ask for one: effect, duration, ease and target.",
-    effectsLink: "Open the effects explorer",
-    videoPlay: "Watch the demo",
-    videoNote: "26 effects from part 2 of the dictionary, 70 s, silent",
-    zoneTitle: "Nothing ends up under the buttons",
-    zoneBody:
-      "A checker scans the video every quarter of a second and fails any text, card or logo that enters the Reels, TikTok or Shorts interface area.",
-    zoneLink: "Try the safe zone",
-    zoneEdges: { top: "top", bottom: "bottom", left: "left", right: "right" },
-    zoneCard: "$1,817",
-    zoneError: "ERRO",
+  effects: {
+    title: "{total} ways to ask for motion",
+    lead: "There are {families} families, with {curated} curated effects. Each one has a duration, an ease and render-safe GSAP code.",
+    link: "Open the effects explorer",
+    asks: {
+      slam: "Title enters with a slam in 0.22 s, power4.out, on the word “now”.",
+      typewriter: "Type the command with a typewriter in 1.05 s.",
+      highlight: "Mark the keyword with a highlight in 0.4 s, power2.out.",
+      stagger: "Benefits enter with a stagger, 0.4 s each, power3.out.",
+      glitch: "Change scenes with a 0.3 s glitch.",
+      "squash-stretch": "The dot bounces with squash & stretch in 1.03 s.",
+      "draw-on": "The curve appears with a draw-on in 1 s, power2.inOut.",
+      morph: "The circle becomes a card with a morph in 0.6 s, power3.inOut.",
+      "bar-grow": "The bars rise with a bar grow in 0.8 s, power3.out.",
+      iris: "Open the next scene with an iris in 0.6 s, power3.inOut.",
+      "whip-pan": "From before to after with a whip pan in 0.35 s.",
+      "blur-in": "Subtitle enters with a blur in, 0.5 s, power2.out.",
+    },
+    samples: { slam: "NOW", type: "typing...", mark: "mark", stagger: "1 BY 1", glitch: "ERROR", iris: "cut", before: "before", after: "after", blur: "focus" },
+  },
+
+  zone: {
+    title: "Nothing ends up under the buttons",
+    lead: "A checker scans the video every quarter of a second and fails any text, card or logo that enters the Reels, TikTok or Shorts interface area.",
+    slider: "Move the card around the screen",
+    top: "top",
+    bottom: "bottom",
+    card: "$1,817",
+    pass: "Passed",
+    fail: "Failed",
+    passNote: "The card is clear of the interface. Ready to render.",
+    topNote: "The card enters the top band. The render does not go out.",
+    bottomNote: "The card sits under the caption and the buttons. The render does not go out.",
+    link: "Try the safe zone",
   },
 
   start: {
-    title: "Build the set",
+    title: "Build the set in three commands",
     lead: "You need Node 22+, FFmpeg, uv and a coding agent.",
     steps: [
       { label: "Clone the repository", lines: [CLONE, "cd motion-cena"], note: "" },
@@ -933,7 +936,8 @@ RESULT: PASS (now review the images)`,
     copy: "Copy",
     copied: "Copied",
     copyStep: "Copy this step's commands",
-    keys: "With no API key at all, the whole pipeline runs: free voice through edge-tts and sound effects synthesized on your machine. With ELEVENLABS_API_KEY in .env.local, the voice gets better and you can clone your own.",
+    keysTitle: "No API key needed",
+    keys: "The whole pipeline runs without one: free voice through edge-tts and sound effects synthesized on your machine. With ELEVENLABS_API_KEY in .env.local, the voice gets better and you can clone your own.",
     windowsTitle: "On Windows",
     windows:
       "Use WSL 2: the whole pipeline runs, same as on Linux. setup.ps1 prepares the folder from PowerShell, but on native Windows part of the flow does not run.",
@@ -944,16 +948,11 @@ RESULT: PASS (now review the images)`,
   },
 
   cost: {
-    title: "How long it takes and what it costs",
+    title: "A Reels in 42 agent minutes",
     lead: "Numbers from real productions made with this repository in Claude Code (Opus 5.5), between Oct 20 and Nov 4, 2026, on an ordinary laptop. Treat them as an order of magnitude: yours will vary.",
-    colPiece: "Piece",
     colTime: "Agent time",
-    colTokens: "Total tokens",
     colCost: "Equivalent API cost",
-    colRender: "Render",
     legendFirst: "to 1st delivery",
-    legendTotal: "with revisions",
-    unit: "min",
     rows: [
       {
         piece: "30 s Reels from a product's code",
@@ -999,13 +998,7 @@ RESULT: PASS (now review the images)`,
   },
 
   agents: {
-    title: "Any agent",
-    lead: "The pipeline is text and command line. Any agent that reads files and runs commands in a terminal can drive it.",
-    rows: [
-      { file: "AGENTS.md", names: ["Codex", "Antigravity", "Grok Build", "GitHub Copilot", "OpenCode", "Devin Desktop"], note: "" },
-      { file: "CLAUDE.md", names: ["Claude Code"], note: "imports AGENTS.md" },
-    ],
-    note: "A tool that only exists in one agent, such as Claude Design or an MCP connector, is optional: the skill always describes the path that works in any of them.",
+    names: ["Claude Code", "Codex", "Antigravity", "Grok Build", "GitHub Copilot", "OpenCode", "Devin Desktop"],
     link: "How each agent reads the project",
   },
 

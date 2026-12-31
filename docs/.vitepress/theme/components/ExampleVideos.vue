@@ -1,34 +1,11 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useData } from "vitepress";
-// only the posters load with the page; each MP4 downloads when the visitor presses play
-import googleUrl from "../../../../creatives/exemplos/google-produtos.mp4?url";
-import anthropicUrl from "../../../../creatives/exemplos/anthropic-mesma-forma.mp4?url";
-import googlePoster from "../../../exemplos/google-produtos.jpg";
-import anthropicPoster from "../../../exemplos/anthropic-mesma-forma.jpg";
+import { exampleVideos, examplesNote } from "../lib/examples";
 
 const { lang } = useData();
 const pt = computed(() => lang.value.startsWith("pt"));
-const videos = computed(() => [
-  {
-    src: googleUrl,
-    poster: googlePoster,
-    title: pt.value ? "Google, o pontinho azul" : "Google, the little blue dot",
-    meta: pt.value ? "20 s, vertical" : "20 s, vertical, in Portuguese",
-    idea: pt.value
-      ? "O ponto azul do Maps é você. Ele vira cursor, pino, borracha e lacre de envelope, sem corte."
-      : "The blue dot in Maps is you. It becomes a cursor, a pin, an eraser and an envelope seal, with no cuts.",
-  },
-  {
-    src: anthropicUrl,
-    poster: anthropicPoster,
-    title: pt.value ? "Anthropic, a mesma forma" : "Anthropic, the same shape",
-    meta: pt.value ? "30 s, vertical" : "30 s, vertical, in Portuguese",
-    idea: pt.value
-      ? "Uma linha só atravessa folha, rio, neurônio e cidade. Ela quebra, e mãos de um desenho antigo a realinham."
-      : "A single line runs through a leaf, a river, a neuron and a city. It breaks, and hands from an old drawing realign it.",
-  },
-]);
+const videos = computed(() => exampleVideos(pt.value));
 </script>
 
 <template>
@@ -42,13 +19,7 @@ const videos = computed(() => [
       </figcaption>
     </figure>
   </div>
-  <p class="examples-note">
-    {{
-      pt
-        ? "Projetos conceituais, não oficiais: sem vínculo com o Google ou a Anthropic. As marcas são dos seus donos."
-        : "Unofficial concept projects, not affiliated with Google or Anthropic. Trademarks belong to their owners."
-    }}
-  </p>
+  <p class="examples-note">{{ examplesNote(pt) }}</p>
 </template>
 
 <style scoped>
@@ -66,7 +37,7 @@ const videos = computed(() => [
   width: 100%;
   height: auto;
   aspect-ratio: 9 / 16;
-  border-radius: 10px;
+  border-radius: 18px;
   background: var(--vp-c-bg-soft);
 }
 .examples figcaption {

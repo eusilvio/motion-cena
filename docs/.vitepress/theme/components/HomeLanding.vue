@@ -1,13 +1,17 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { withBase } from "vitepress";
 import { COPY, REPO_URL, type Locale } from "./landing/i18n";
-import HeroSuite from "./landing/HeroSuite.vue";
+import { useDemo } from "./landing/useDemo";
+import { exampleVideos, examplesNote } from "../lib/examples";
+import ProjectorHero from "./landing/ProjectorHero.vue";
+import VoiceTimeline from "./landing/VoiceTimeline.vue";
+import AskPanel from "./landing/AskPanel.vue";
 import PipelineSteps from "./landing/PipelineSteps.vue";
-import TeaserLinks from "./landing/TeaserLinks.vue";
+import EffectsWall from "./landing/EffectsWall.vue";
+import ZoneDemo from "./landing/ZoneDemo.vue";
 import CostTimes from "./landing/CostTimes.vue";
 import CopyButton from "./landing/CopyButton.vue";
-import ExampleVideos from "./ExampleVideos.vue";
 import BrandMark from "./agents/BrandMark.vue";
 import { agentLogo } from "./agents/agents";
 import "./landing/landing.css";
@@ -16,139 +20,103 @@ const props = defineProps<{ locale?: Locale }>();
 const loc = computed<Locale>(() => (props.locale === "en" ? "en" : "pt"));
 const c = computed(() => COPY[loc.value]);
 const uid = computed(() => `mcl-${loc.value}`);
-/** break the clone URL only after its slashes */
-const cloneParts = computed(() => c.value.hero.clone.split(/(?<= )|(?<=github\.com\/)|(?<=eusilvio\/)/));
+const videos = computed(() => exampleVideos(loc.value === "pt"));
+const demo = useDemo(computed(() => c.value.demo));
+
+/** the page has a playhead too: a hairline under the nav that follows the scroll */
+const read = ref(0);
+const onScroll = () => {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  read.value = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+};
+onMounted(() => {
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+});
+onBeforeUnmount(() => {
+  window.removeEventListener("scroll", onScroll);
+  window.removeEventListener("resize", onScroll);
+});
 </script>
 
 <template>
   <div class="mcl" :lang="c.lang">
-    <HeroSuite :hero="c.hero" :decimal="c.decimal" :uid="uid">
-      <h1 class="mcl-h1">
-        <span>{{ c.hero.title[0] }}</span>
-        <span>{{ c.hero.title[1] }}</span>
-      </h1>
-      <p class="mcl-lead">{{ c.hero.lead }}</p>
-      <div class="mcl-actions">
-        <div class="mcl-clone">
-          <span class="mcl-clone-cmd">
-            <span class="mcl-prompt" aria-hidden="true">$</span>
-            <span><template v-for="(part, i) in cloneParts" :key="i"><span class="mcl-nw">{{ part }}</span><wbr /></template></span>
-          </span>
-          <CopyButton :text="c.hero.clone" :label="c.hero.copy" :done="c.hero.copied" :context="c.hero.copyLabel" variant="primary" />
-        </div>
-        <a class="mcl-link" :href="withBase(c.links.guide)">{{ c.hero.guide }}</a>
+    <div class="read" :style="{ transform: `scaleX(${read})` }" aria-hidden="true" />
+
+    <ProjectorHero :hero="c.hero" :d="c.demo" :demo="demo" :guide="c.links.guide" :uid="uid" />
+
+    <div class="agents">
+      <p>{{ c.hero.agents }}</p>
+      <ul>
+        <li v-for="n in c.agents.names" :key="n"><BrandMark :name="agentLogo(n)!" />{{ n }}</li>
+      </ul>
+      <a class="mcl-link" :href="withBase(c.links.agents)">{{ c.agents.link }}</a>
+    </div>
+
+    <VoiceTimeline :d="c.demo" :decimal="c.decimal" :demo="demo" :uid="uid" />
+
+    <section class="mcl-sec films" :aria-labelledby="`${uid}-examples`">
+      <div class="films-text">
+        <h2 :id="`${uid}-examples`" class="mcl-h2 mcl-fade">{{ c.examples.title }}</h2>
+        <p class="mcl-lead">{{ c.examples.lead }}</p>
+        <a class="mcl-link" :href="withBase(c.links.examples)">{{ c.examples.link }}</a>
+        <p class="films-note">{{ examplesNote(loc === "pt") }}</p>
       </div>
-    </HeroSuite>
-
-    <!-- finished videos -->
-    <section class="mcl-sec" :aria-labelledby="`${uid}-examples`">
-      <header class="mcl-sec-head">
-        <h2 :id="`${uid}-examples`" class="mcl-h2">{{ c.examples.title }}</h2>
-        <p class="mcl-sec-lead">{{ c.examples.lead }}</p>
-      </header>
-      <ExampleVideos />
-      <a class="mcl-link examples-link" :href="withBase(c.links.examples)">{{ c.examples.link }}</a>
-    </section>
-
-    <!-- what you can ask -->
-    <section class="mcl-sec" :aria-labelledby="`${uid}-ask`">
-      <header class="mcl-sec-head">
-        <h2 :id="`${uid}-ask`" class="mcl-h2">{{ c.ask.title }}</h2>
-        <p class="mcl-sec-lead">{{ c.ask.lead }}</p>
-      </header>
-      <div class="ask">
-        <div class="ask-row ask-head" aria-hidden="true">
-          <span>{{ c.ask.colAsk }}</span>
-          <span>{{ c.ask.colGet }}</span>
-        </div>
-        <dl>
-          <div v-for="(r, i) in c.ask.rows" :key="i" class="ask-row">
-            <dt class="ask-q">“{{ r[0] }}”</dt>
-            <dd class="ask-a">{{ r[1] }}</dd>
-          </div>
-        </dl>
-        <p class="ask-iter">
-          {{ c.ask.iterate }}
-          <template v-for="(it, i) in c.ask.iterations" :key="i">
-            <q>{{ it }}</q>{{ c.ask.iterations.length - 1 > i ? ", " : "." }}
-          </template>
-        </p>
+      <div class="films-pair">
+        <figure v-for="v in videos" :key="v.src">
+          <video :src="v.src" :poster="v.poster" :aria-label="v.title" controls preload="none" playsinline width="720" height="1280" />
+          <figcaption><b>{{ v.title }}</b>{{ v.meta }}. {{ v.idea }}</figcaption>
+        </figure>
       </div>
     </section>
 
+    <AskPanel :a="c.ask" :uid="uid" />
     <PipelineSteps :p="c.pipeline" :uid="uid" />
-
-    <TeaserLinks :t="c.teaser" :links="c.links" :uid="uid" />
-
-    <!-- quick start -->
-    <section class="mcl-sec" :aria-labelledby="`${uid}-start`">
-      <header class="mcl-sec-head">
-        <h2 :id="`${uid}-start`" class="mcl-h2">{{ c.start.title }}</h2>
-        <p class="mcl-sec-lead">{{ c.start.lead }}</p>
-      </header>
-      <div class="qs">
-        <ol class="qs-steps">
-          <li v-for="(s, i) in c.start.steps" :key="i" class="qs-step">
-            <span class="qs-n mcl-mono" aria-hidden="true">{{ i + 1 }}</span>
-            <div class="qs-body">
-              <p class="qs-label">{{ s.label }}</p>
-              <div class="term">
-                <pre class="term-code"><code><template v-for="(l, li) in s.lines" :key="li"><span class="c-p">$ </span>{{ l }}{{ s.lines.length - 1 > li ? "\n" : "" }}</template></code></pre>
-                <CopyButton :text="s.lines.join('\n')" :label="c.start.copy" :done="c.start.copied" :context="`${c.start.copyStep} ${i + 1}`" />
-              </div>
-              <p v-if="s.note" class="qs-note">{{ s.note }}</p>
-            </div>
-          </li>
-        </ol>
-        <div class="qs-side">
-          <p class="mcl-body">{{ c.start.keys }}</p>
-          <div class="qs-block">
-            <h3 class="qs-h">{{ c.start.windowsTitle }}</h3>
-            <p class="mcl-body">{{ c.start.windows }}</p>
-            <a class="mcl-link" :href="withBase(c.links.windows)">{{ c.start.windowsLink }}</a>
-          </div>
-          <div class="qs-block">
-            <h3 class="qs-h">{{ c.start.firstTitle }}</h3>
-            <p class="qs-first">“{{ c.start.first }}”</p>
-            <a class="mcl-link" :href="withBase(c.links.firstVideo)">{{ c.start.firstLink }}</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
+    <EffectsWall :e="c.effects" :pt="loc === 'pt'" :decimal="c.decimal" :link="c.links.effects" :uid="uid" />
+    <ZoneDemo :z="c.zone" :link="c.links.platforms" :uid="uid" />
     <CostTimes :c="c.cost" :link="c.links.cost" :uid="uid" />
 
-    <!-- any agent -->
-    <section class="mcl-sec" :aria-labelledby="`${uid}-agents`">
-      <header class="mcl-sec-head">
-        <h2 :id="`${uid}-agents`" class="mcl-h2">{{ c.agents.title }}</h2>
-        <p class="mcl-sec-lead">{{ c.agents.lead }}</p>
+    <section class="mcl-sec" :aria-labelledby="`${uid}-start`">
+      <header class="mcl-head is-center">
+        <h2 :id="`${uid}-start`" class="mcl-h2 mcl-fade">{{ c.start.title }}</h2>
+        <p class="mcl-lead">{{ c.start.lead }}</p>
       </header>
-      <dl class="credits">
-        <div v-for="r in c.agents.rows" :key="r.file" class="cr">
-          <dt>
-            <span class="mcl-mono">{{ r.file }}</span>
-            <span v-if="r.note" class="cr-note">{{ r.note }}</span>
-          </dt>
-          <dd>
-            <span v-for="n in r.names" :key="n" class="cr-name"><BrandMark v-if="agentLogo(n)" :name="agentLogo(n)!" />{{ n }}</span>
-          </dd>
+      <div class="mcl-panel start">
+        <ol>
+          <li v-for="(s, i) in c.start.steps" :key="i">
+            <div>
+              <code><span v-for="l in s.lines" :key="l">{{ l }}</span></code>
+              <p>{{ s.note || s.label }}</p>
+            </div>
+            <CopyButton :text="s.lines.join('\n')" :label="c.start.copy" :done="c.start.copied" :context="`${c.start.copyStep} ${i + 1}`" />
+          </li>
+        </ol>
+        <div class="start-notes">
+          <p><b>{{ c.start.keysTitle }}</b>{{ c.start.keys }}</p>
+          <p><b>{{ c.start.windowsTitle }}</b>{{ c.start.windows }} <a class="mcl-link" :href="withBase(c.links.windows)">{{ c.start.windowsLink }}</a></p>
+          <p><b>{{ c.start.firstTitle }}</b>“{{ c.start.first }}” <a class="mcl-link" :href="withBase(c.links.firstVideo)">{{ c.start.firstLink }}</a></p>
         </div>
-      </dl>
-      <div class="agents-foot">
-        <p class="mcl-body">{{ c.agents.note }}</p>
-        <a class="mcl-link" :href="withBase(c.links.agents)">{{ c.agents.link }}</a>
       </div>
     </section>
 
-    <!-- closing -->
-    <section class="mcl-sec cta" :aria-labelledby="`${uid}-cta`">
-      <h2 :id="`${uid}-cta`" class="cta-title">{{ c.cta.title }}</h2>
-      <div class="cta-side">
-        <p class="mcl-body cta-body">{{ c.cta.body }}</p>
-        <div class="cta-actions">
-          <a class="mcl-btn mcl-btn-primary" :href="REPO_URL">{{ c.cta.github }}</a>
-          <a class="mcl-btn mcl-btn-quiet" :href="withBase(c.links.contribute)">{{ c.cta.contribute }}</a>
+    <section class="end" :aria-labelledby="`${uid}-cta`">
+      <svg viewBox="0 0 1440 700" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        <defs>
+          <linearGradient :id="`${uid}-end`" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f4f1ea" stop-opacity="0.34" />
+            <stop offset="1" stop-color="#f4f1ea" stop-opacity="0" />
+          </linearGradient>
+          <filter :id="`${uid}-end-soft`" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22" /></filter>
+        </defs>
+        <path d="M700 -40 L740 -40 L1130 640 L310 640 Z" :fill="`url(#${uid}-end)`" :filter="`url(#${uid}-end-soft)`" />
+      </svg>
+      <div class="end-in">
+        <h2 :id="`${uid}-cta`" class="mcl-title mcl-fade">{{ c.cta.title }}</h2>
+        <p>{{ c.cta.body }}</p>
+        <div class="end-actions">
+          <a class="mcl-btn is-big" :href="REPO_URL">{{ c.cta.github }}</a>
+          <a class="end-quiet" :href="withBase(c.links.contribute)">{{ c.cta.contribute }}</a>
         </div>
       </div>
     </section>
@@ -156,252 +124,185 @@ const cloneParts = computed(() => c.value.hero.clone.split(/(?<= )|(?<=github\.c
 </template>
 
 <style scoped>
-.examples-link {
-  display: inline-block;
-  margin-top: 20px;
+.read {
+  position: fixed;
+  z-index: 31;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--mc-tungsten);
+  transform-origin: 0 50%;
+}
+@media (min-width: 960px) {
+  .read {
+    top: calc(var(--vp-nav-height) - 1px);
+  }
 }
 
-/* --- what you can ask: a spoken request beside what comes out --------- */
-.ask-row {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 8px 48px;
-  padding: 18px 0;
-  border-top: 1px solid var(--vp-c-divider);
+.agents {
+  padding: 20px var(--mcl-gutter) var(--mcl-gap);
+  text-align: center;
 }
-.ask-head {
-  padding: 0 0 10px;
-  border-top: 0;
-  font-size: 0.82rem;
+.agents p {
   color: var(--vp-c-text-3);
 }
-.ask-q {
-  font-size: clamp(1.08rem, 1rem + 0.35vw, 1.28rem);
-  line-height: 1.45;
-  font-style: italic;
-  color: var(--vp-c-text-1);
-}
-.ask-a {
-  margin: 0;
-  padding-top: 3px;
-  font-size: 0.98rem;
-  line-height: 1.55;
-  color: var(--vp-c-text-2);
-}
-.ask-iter {
-  padding-top: 18px;
-  border-top: 1px solid var(--vp-c-divider);
-  font-size: 1rem;
-  color: var(--vp-c-text-2);
-}
-.ask-iter q {
-  font-style: italic;
-  color: var(--vp-c-text-1);
-}
-.ask-iter q::before {
-  content: "“";
-}
-.ask-iter q::after {
-  content: "”";
-}
-
-/* --- quick start ------------------------------------------------------- */
-.qs {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 40px clamp(32px, 5vw, 72px);
-  align-items: start;
-}
-.qs-step {
-  position: relative;
-  display: grid;
-  grid-template-columns: 34px minmax(0, 1fr);
-  gap: 0 16px;
-  padding-bottom: 30px;
-}
-.qs-step:last-child {
-  padding-bottom: 0;
-}
-/* the steps are a sequence: a rule ties each number to the next */
-.qs-step:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  left: 16px;
-  top: 32px;
-  bottom: 4px;
-  border-left: 1px solid var(--vp-c-divider);
-}
-.qs-n {
-  display: grid;
-  place-items: center;
-  width: 33px;
-  height: 33px;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px var(--vp-c-divider);
-  font-size: 0.85rem;
-  color: var(--vp-c-text-2);
-}
-.qs-label {
-  padding-top: 5px;
-  font-weight: 600;
-}
-.term {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 10px;
-  padding: 10px 10px 10px 16px;
-  border-radius: 6px;
-  background: var(--vp-code-block-bg);
-  box-shadow: 0 0 0 1px var(--vp-c-divider);
-}
-.term-code {
-  flex: 1;
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: thin;
-  font: 13px/1.7 var(--mc-font-mono);
-  color: var(--vp-c-text-1);
-  background: none;
-}
-.term-code code {
-  font: inherit;
-  color: inherit;
-  background: none;
-  padding: 0;
-}
-.qs-note {
-  margin-top: 10px;
-  font-size: 0.92rem;
-  line-height: 1.55;
-  color: var(--vp-c-text-2);
-}
-.qs-side {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
-.qs-block {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  padding-top: 22px;
-  border-top: 1px solid var(--vp-c-divider);
-}
-.qs-h {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  font-size: 1rem;
-  font-weight: 650;
-  line-height: 1.4;
-  letter-spacing: 0;
-  color: var(--vp-c-text-1);
-}
-.qs-first {
-  font-size: 1.08rem;
-  font-style: italic;
-  line-height: 1.5;
-  color: var(--vp-c-text-1);
-}
-
-/* --- any agent: set like a credit roll -------------------------------- */
-.cr {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 8px 48px;
-  padding: 22px 0;
-  border-top: 1px solid var(--vp-c-divider);
-}
-.cr dt {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding-top: 6px;
-  font-size: 0.95rem;
-  color: var(--vp-c-text-1);
-}
-.cr-note {
-  font-size: 0.85rem;
-  color: var(--vp-c-text-3);
-}
-.cr dd {
+.agents ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 1.1em;
-  margin: 0;
-}
-.cr-name {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
-  font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+  justify-content: center;
+  gap: 20px 38px;
+  max-width: 1000px;
+  margin: 28px auto 26px;
   font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  color: var(--vp-c-text-1);
+  color: #d6d6d6;
 }
-.agents-foot {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 12px 48px;
-  padding-top: 22px;
-  border-top: 1px solid var(--vp-c-divider);
+.agents li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
-.agents-foot .mcl-body {
-  grid-column: 2;
-  max-width: 62ch;
+.agents .brand-mark {
+  font-size: 22px;
+  filter: grayscale(1) brightness(1.5);
 }
-.agents-foot .mcl-link {
-  grid-column: 2;
-  justify-self: start;
+.agents a {
+  font-size: 15px;
 }
 
-/* --- closing ----------------------------------------------------------- */
-.cta {
+.films {
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  gap: 28px 48px;
-  align-items: end;
-  padding-top: clamp(40px, 6vw, 72px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 56px;
 }
-.cta-title {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  font: 400 clamp(3rem, 1.4rem + 5vw, 6rem) / 0.96 var(--mc-font-display);
-  letter-spacing: 0.002em;
-  color: var(--vp-c-text-1);
-  text-wrap: balance;
-}
-.cta-body {
-  max-width: 48ch;
-}
-.cta-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+.films-text .mcl-link {
+  display: inline-block;
   margin-top: 22px;
 }
+.films-note {
+  max-width: 430px;
+  margin-top: 40px;
+  font-size: 14px;
+  color: var(--vp-c-text-3);
+}
+.films-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
+}
+.films figure + figure {
+  margin-top: 56px;
+}
+.films video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  border-radius: 18px;
+  background: #0a0a0a;
+}
+.films figcaption {
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--vp-c-text-3);
+}
+.films b {
+  display: block;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--vp-c-text-1);
+}
 
-@media (max-width: 767px) {
-  .ask-row,
-  .qs,
-  .cr,
-  .agents-foot,
-  .cta {
+.start {
+  max-width: 1000px;
+  margin: 48px auto 0;
+  padding: 0 clamp(20px, 3vw, 40px);
+}
+.start li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+.start li > div {
+  flex: 1 1 280px;
+}
+.start code {
+  font: clamp(14px, 1.3vw, 17px) / 1.5 var(--mc-font-mono);
+  overflow-wrap: anywhere;
+}
+.start code span {
+  display: block;
+}
+.start li p {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--vp-c-text-3);
+}
+.start-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 40px;
+  padding: 28px 0 32px;
+  font-size: 15px;
+  color: var(--vp-c-text-2);
+}
+.start-notes b {
+  display: block;
+  font-weight: 500;
+  color: var(--vp-c-text-1);
+}
+
+.end {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(110px, 14vw, 200px) var(--mcl-gutter);
+  border-top: 1px solid var(--vp-c-divider);
+  text-align: center;
+}
+.end svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.end-in {
+  position: relative;
+}
+.end .mcl-title {
+  font-size: clamp(60px, 10vw, 150px);
+}
+.end p {
+  max-width: 540px;
+  margin: 22px auto 0;
+  font-size: 18px;
+  color: #b0b0b0;
+}
+.end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 26px;
+  margin-top: 36px;
+}
+.end-quiet {
+  font-weight: 600;
+  line-height: 50px;
+  color: var(--vp-c-text-2);
+}
+.end-quiet:hover {
+  color: var(--vp-c-text-1);
+}
+
+@media (max-width: 899px) {
+  .films,
+  .start-notes {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .ask-head {
-    display: none;
-  }
-  .ask-row {
-    gap: 6px;
-  }
-  .agents-foot .mcl-body,
-  .agents-foot .mcl-link {
-    grid-column: 1;
   }
 }
 </style>

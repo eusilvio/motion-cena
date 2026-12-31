@@ -537,7 +537,7 @@ const ptLang = computed(() => (props.locale === "en" ? "pt-BR" : undefined));
   --x-text-2: var(--vp-c-text-2);
   --x-text-3: var(--vp-c-text-3);
   --x-active: var(--vp-c-brand-1);
-  --x-monitor: #0d0e10;
+  --x-monitor: #070707;
   --x-panel-w: clamp(700px, 54vw, 880px);
   --x-top: 0px;
   box-sizing: border-box;
@@ -593,15 +593,24 @@ const ptLang = computed(() => (props.locale === "en" ? "pt-BR" : undefined));
     grid-row: 2 / span 3;
     align-self: end;
   }
+  /* the open detail takes half of the page: back to one column */
+  .has-detail .mc-x-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .has-detail .mc-x-formula {
+    grid-column: 1;
+    grid-row: auto;
+  }
 }
 .mc-x-title {
   margin: 0;
-  font-family: var(--mc-font-display);
-  font-weight: 400;
-  font-size: clamp(2.6rem, 6vw, 4.4rem);
-  line-height: 0.98;
-  letter-spacing: 0.005em;
-  color: var(--x-text);
+  padding-bottom: 0.1em;
+  font: 400 clamp(3.2rem, 7vw, 5.6rem) / 0.95 var(--mc-font-title);
+  letter-spacing: -0.025em;
+  background: var(--mc-fade);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 .mc-x-lede {
   margin: 0;
@@ -1006,11 +1015,10 @@ const ptLang = computed(() => (props.locale === "en" ? "pt-BR" : undefined));
   padding: 10px 0 8px;
   background: var(--x-bg);
   border-bottom: 1px solid var(--x-rule);
-  font-family: var(--mc-font-display);
-  font-weight: 400;
+  font-weight: 500;
   font-size: var(--mc-step-2);
   line-height: 1.1;
-  letter-spacing: 0.005em;
+  letter-spacing: -0.03em;
   color: var(--x-text);
 }
 .mc-x-section-title .mc-x-count {
@@ -1087,7 +1095,7 @@ const ptLang = computed(() => (props.locale === "en" ? "pt-BR" : undefined));
 .mc-thumb-tag {
   top: 6px;
   left: 6px;
-  background: #f2efe8;
+  background: #f4f4f2;
   color: #16171a;
   font-family: var(--mc-font-body);
   font-weight: 650;
@@ -1096,7 +1104,7 @@ const ptLang = computed(() => (props.locale === "en" ? "pt-BR" : undefined));
   right: 6px;
   bottom: 6px;
   background: rgba(8, 9, 10, 0.72);
-  color: #f2efe8;
+  color: #f4f4f2;
   font-variant-numeric: tabular-nums;
 }
 .mc-tile[data-playing] .mc-thumb-dur {
@@ -1178,7 +1186,8 @@ const ptLang = computed(() => (props.locale === "en" ? "pt-BR" : undefined));
   margin: 0;
 }
 .mc-x-empty-title {
-  font-family: var(--mc-font-display);
+  font-weight: 500;
+  letter-spacing: -0.03em;
   font-size: var(--mc-step-3);
   line-height: 1.1;
   color: var(--x-text);

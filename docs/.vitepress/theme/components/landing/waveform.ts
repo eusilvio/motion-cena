@@ -49,15 +49,3 @@ export function barsPath(env: number[], barWidth = 0.58): string {
   }
   return d;
 }
-
-/** `count` bar heights (0.18..1) sampled from one word's slice of the envelope */
-export function wordBars(env: number[], word: HeroWord, sps: number, count: number): number[] {
-  const a = Math.floor(word.s * sps);
-  const b = Math.max(a + 1, Math.ceil(word.e * sps));
-  const out: number[] = [];
-  for (let i = 0; i < count; i++) {
-    const k = a + Math.floor(((b - a) * i) / count);
-    out.push(Math.max(0.18, Math.min(1, env[k] ?? 0.2)));
-  }
-  return out;
-}

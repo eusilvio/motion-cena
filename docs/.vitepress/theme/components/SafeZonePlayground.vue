@@ -515,7 +515,7 @@ html:not(.dark) .sz {
 }
 .sz-preset:hover {
   color: var(--vp-c-text-1);
-  border-color: var(--vp-c-text-3, #6f6b64);
+  border-color: var(--vp-c-text-3, #8c8c8c);
 }
 .sz-preset.is-on {
   color: var(--vp-c-text-1);
@@ -581,9 +581,9 @@ html:not(.dark) .sz {
 }
 .sz-frame {
   padding: 6px;
-  border: 1px solid #2e3238;
+  border: 1px solid #262626;
   border-radius: var(--mc-radius-frame);
-  background: #08090a;
+  background: #030303;
 }
 .sz-canvas {
   container-type: inline-size;
@@ -591,8 +591,8 @@ html:not(.dark) .sz {
   aspect-ratio: var(--ar);
   overflow: hidden;
   border-radius: calc(var(--mc-radius-frame) - 6px);
-  background: #131518;
-  color: #f2efe8;
+  background: #0a0a0a;
+  color: #f4f4f2;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -605,7 +605,7 @@ html:not(.dark) .sz {
 }
 .sz-over {
   pointer-events: none;
-  color: #f2efe8;
+  color: #f4f4f2;
 }
 .sz-thirds line {
   stroke: rgba(242, 239, 232, 0.06);
@@ -636,7 +636,7 @@ html:not(.dark) .sz {
 .sz-zone-labels text {
   font-family: var(--mc-font-mono);
   fill: rgba(242, 239, 232, 0.82);
-  stroke: #131518;
+  stroke: #0a0a0a;
   stroke-opacity: 0.85;
   paint-order: stroke;
   stroke-linejoin: round;
@@ -684,7 +684,7 @@ html:not(.dark) .sz {
   font-family: var(--mc-font-display);
   line-height: 0.98;
   letter-spacing: 0.005em;
-  color: #f2efe8;
+  color: #f4f4f2;
   text-align: center;
   overflow: hidden;
   white-space: nowrap;
@@ -708,8 +708,8 @@ html:not(.dark) .sz {
   padding: 6%;
   box-sizing: border-box;
   border-radius: 6%;
-  background: #22252a;
-  border: 1px solid #3a3f46;
+  background: #1c1c1c;
+  border: 1px solid #3a3a3a;
   overflow: hidden;
   text-align: center;
 }
@@ -719,7 +719,7 @@ html:not(.dark) .sz {
   white-space: nowrap;
 }
 .sz-card-small {
-  color: #c9c4ba;
+  color: #c8c8c8;
   line-height: 1.25;
 }
 .sz-handle {
@@ -729,9 +729,9 @@ html:not(.dark) .sz {
   width: 18px;
   height: 18px;
   padding: 0;
-  border: 2px solid #0f1012;
+  border: 2px solid #0a0a0a;
   border-radius: 3px;
-  background: #f2efe8;
+  background: #f4f4f2;
   cursor: nwse-resize;
   touch-action: none;
 }

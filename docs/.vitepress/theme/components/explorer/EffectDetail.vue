@@ -690,7 +690,7 @@ onBeforeUnmount(() => {
   margin: 0 auto;
   border-radius: var(--mc-radius-frame);
   overflow: hidden;
-  background: #121417;
+  background: #080808;
   box-shadow: 0 0 0 1px var(--x-rule);
   isolation: isolate;
 }
@@ -715,10 +715,10 @@ onBeforeUnmount(() => {
   padding: 0 16px;
   text-align: center;
   font-size: 0.9rem;
-  color: #a9a49a;
+  color: #b0b0b0;
 }
 .mc-d-msg.is-error {
-  color: #f2efe8;
+  color: #f4f4f2;
 }
 
 /* ---------------------------------------------------------------- transport */
@@ -819,7 +819,7 @@ onBeforeUnmount(() => {
   box-shadow: inset 0 0 0 1px var(--x-text-3);
 }
 .dark .mc-d-clip {
-  background: #2a2d33;
+  background: #262626;
 }
 .mc-d-range {
   position: absolute;
@@ -859,8 +859,8 @@ onBeforeUnmount(() => {
   border: 0;
   border-radius: 0;
   background:
-    linear-gradient(var(--x-active), var(--x-active)) center top / 12px 10px no-repeat,
-    linear-gradient(var(--x-active), var(--x-active)) center / 2px 100% no-repeat;
+    linear-gradient(var(--mc-tungsten), var(--mc-tungsten)) center top / 12px 10px no-repeat,
+    linear-gradient(var(--mc-tungsten), var(--mc-tungsten)) center / 2px 100% no-repeat;
 }
 .mc-d-range::-moz-range-thumb {
   width: 14px;
@@ -868,8 +868,8 @@ onBeforeUnmount(() => {
   border: 0;
   border-radius: 0;
   background:
-    linear-gradient(var(--x-active), var(--x-active)) center top / 12px 10px no-repeat,
-    linear-gradient(var(--x-active), var(--x-active)) center / 2px 100% no-repeat;
+    linear-gradient(var(--mc-tungsten), var(--mc-tungsten)) center top / 12px 10px no-repeat,
+    linear-gradient(var(--mc-tungsten), var(--mc-tungsten)) center / 2px 100% no-repeat;
 }
 .mc-d-range:disabled::-webkit-slider-thumb {
   opacity: 0.3;
@@ -929,11 +929,10 @@ onBeforeUnmount(() => {
 }
 .mc-d-title {
   margin: 0;
-  font-family: var(--mc-font-display);
-  font-weight: 400;
+  font-weight: 500;
   font-size: clamp(2.2rem, 5vw, 3.2rem);
-  line-height: 1;
-  letter-spacing: 0.005em;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
   color: var(--x-text);
   overflow-wrap: anywhere;
 }
@@ -1151,8 +1150,8 @@ onBeforeUnmount(() => {
   margin: 0;
   padding: 14px 16px;
   border-radius: 8px;
-  background: #121417;
-  color: #e9e5dc;
+  background: #080808;
+  color: #e6e6e6;
   font: 450 0.8rem/1.6 var(--mc-font-mono);
   overflow-x: auto;
   tab-size: 2;
@@ -1169,7 +1168,7 @@ onBeforeUnmount(() => {
   outline-offset: 2px;
 }
 .mc-d-code :deep(.tk-c) {
-  color: #8a8579;
+  color: #8c8c8c;
   font-style: italic;
 }
 .mc-d-code :deep(.tk-s) {

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref } from "vue";
 
-const props = defineProps<{ text: string; label: string; done: string; context?: string; variant?: "primary" | "quiet" }>();
+const props = defineProps<{ text: string; label: string; done: string; context?: string; variant?: "ghost" | "quiet" }>();
 const copied = ref(false);
 let timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -31,6 +31,10 @@ onBeforeUnmount(() => clearTimeout(timer));
 
 <template>
   <button type="button" class="cb" :class="[`cb-${variant ?? 'quiet'}`, { 'is-done': copied }]" @click="copy">
+    <svg v-if="variant === 'ghost'" class="cb-i" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="8" y="8" width="13" height="13" rx="3" />
+      <path d="M16 8V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h2" />
+    </svg>
     <span class="cb-g" aria-live="polite">
       <span :class="{ off: copied }">{{ label }}</span>
       <span :class="{ off: !copied }">{{ done }}</span>
@@ -61,26 +65,34 @@ onBeforeUnmount(() => clearTimeout(timer));
 .cb-g > .off {
   visibility: hidden;
 }
-.cb-primary {
-  background: var(--mc-tungsten);
-  color: var(--mc-graphite);
+.cb-ghost {
+  gap: 10px;
+  min-height: 50px;
+  padding: 0;
+  font-size: 1rem;
+  color: var(--vp-c-text-2);
 }
-.cb-primary:hover {
-  background: #f5c463;
+.cb-i {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
 }
 .cb-quiet {
-  min-height: 32px;
-  padding: 0 12px;
-  border-radius: 4px;
-  font-size: 0.82rem;
-  color: var(--vp-c-text-2);
-  box-shadow: inset 0 0 0 1px var(--vp-c-divider);
+  min-width: 100px;
+  min-height: 44px;
+  border-radius: 12px;
+  background: var(--mc-glass);
+  box-shadow: inset 0 0 0 1px var(--mc-glass-edge);
+  font-size: 15px;
+  color: var(--vp-c-text-1);
 }
 .cb-quiet:hover {
-  color: var(--vp-c-text-1);
-  box-shadow: inset 0 0 0 1px var(--vp-c-text-2);
+  box-shadow: inset 0 0 0 1px var(--vp-c-text-3);
 }
-.cb-quiet.is-done {
+.cb-ghost:hover,
+.cb-ghost.is-done {
   color: var(--vp-c-text-1);
 }
 .cb:focus-visible {
