@@ -100,7 +100,7 @@ const pt = {
   examples: {
     title: "Dois vídeos feitos aqui",
     lead: "Completos, com narração, trilha e efeitos. Aperte o play e ligue o som.",
-    link: "Ver a ideia e a narração de cada um",
+    link: "Ver como cada um foi feito, passo a passo",
   },
   ask: {
     title: "Fala como falaria com um editor",
@@ -591,7 +591,7 @@ const en: LandingCopy = {
   examples: {
     title: "Two videos made here",
     lead: "Complete, with narration, music and sound effects. Press play and turn the sound on.",
-    link: "See the idea and narration behind each one",
+    link: "See how each one was made, step by step",
   },
   ask: {
     title: "Talk to it like a video editor",
