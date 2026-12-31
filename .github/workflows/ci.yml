@@ -14,7 +14,8 @@ concurrency:
 jobs:
   check:
     name: tools/check.sh (Linux)
-    runs-on: ubuntu-latest
+    # fixo: o Playwright 1.58 (abaixo) não suporta o Ubuntu 26.04, que virou o ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
@@ -79,6 +80,16 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           Assert-Setup
           if (-not (Select-String -LiteralPath .env.local -SimpleMatch 'MARCADOR_CI=1' -Quiet)) { throw 'setup.ps1 sobrescreveu o .env.local' }
+
+      - name: render_video.py abre no Windows e manda o Colab para o WSL 2
+        shell: pwsh
+        run: |
+          $script = '.agents/skills/motion-cena/scripts/render_video.py'
+          python $script --check
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $out = python $script --check --on colab 2>&1 | Out-String
+          if ($LASTEXITCODE -eq 0 -or $out -notmatch 'WSL 2') { throw "esperava o aviso do WSL 2: $out" }
+          exit 0
 
       # Windows PowerShell 5.1 numa cópia nova (apagar .claude/skills com Remove-Item -Recurse
       # no 5.1 pode seguir as junctions e apagar as skills de verdade)

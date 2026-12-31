@@ -55,6 +55,36 @@ Para abrir os vídeos prontos no Windows, rode `explorer.exe creatives` dentro d
 
 Se você clonou pelo Windows antes e o `./setup.sh` falha com `bash\r`, clone de novo dentro do WSL.
 
+### Render no Google Colab
+
+A ferramenta de linha de comando do Colab não roda no Windows nativo, então configure tudo no terminal do Ubuntu (WSL 2), na raiz do projeto:
+
+1. Instale a ferramenta e crie uma chave só para o Colab:
+
+   ```bash
+   sudo apt install -y openssh-client
+   uv tool install google-colab-cli
+   ssh-keygen -t ed25519 -f ~/.ssh/colab_ed25519 -C colab-render
+   ```
+
+2. Instale o [Google Cloud CLI](https://cloud.google.com/sdk/docs/install#deb) pelas instruções para Ubuntu e faça o login. O WSL não traz um chaveiro do sistema, e sem ele o login comum do Colab pode se repetir a cada comando:
+
+   ```bash
+   gcloud auth application-default login --scopes=openid,https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/userinfo.email,https://www.googleapis.com/auth/colaboratory
+   echo 'export COLAB_AUTH=adc' >> ~/.bashrc
+   source ~/.bashrc
+   ```
+
+   Se o navegador não abrir sozinho, copie o link para o navegador do Windows.
+
+3. Confira. Este comando não cria sessão nem gasta unidades:
+
+   ```bash
+   uv run .agents/skills/motion-cena/scripts/render_video.py --check --on colab
+   ```
+
+Abra o agente nesse mesmo terminal e peça *"renderiza no Colab"*. Limites e custo: [Render com GPU e no Colab](/guia/render-gpu).
+
 ## PowerShell nativo
 
 ```powershell
@@ -73,6 +103,7 @@ O `setup.ps1` faz o mesmo que o `setup.sh` e avisa o que falta. Em `.claude\skil
 ### O que não roda no nativo
 
 - `qa_video.sh` e `analyze_reference.sh` são scripts bash. O Claude Code roda os dois pelo Git Bash quando o Git for Windows está instalado. Agentes que executam comandos no PowerShell (Codex, Gemini CLI, Copilot CLI) não conseguem.
+- O render no Google Colab (`--on colab`) só roda pelo WSL 2. O render na própria máquina funciona no nativo.
 - A interface `tools/studio`, com chat e preview lado a lado, não roda no Windows nativo.
 - O `tools/check.sh`, que roda os testes antes de um PR, também é bash: use o Git Bash ou o WSL.
 

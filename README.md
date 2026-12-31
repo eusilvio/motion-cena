@@ -588,6 +588,7 @@ Em `.agents/skills/motion-cena/scripts/`, todos com `uv run` (dependências decl
 | `lint_copy.py` | aponta texto com cara de IA |
 | `dc_to_carousel.py` · `render_carousel.py` | carrossel em PNG e PDF |
 | `safe_zone_check.py` | percorre o vídeo e reprova o que entra na zona da interface da plataforma |
+| `render_video.py` | renderiza com a GPU da máquina ou no Google Colab (`--on colab`) |
 | `qa_video.sh` | checa canvas, fps, duração, codec e loudness, e gera a contact sheet com a zona pintada |
 </details>
 

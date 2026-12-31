@@ -229,7 +229,11 @@ Voice always on top; music ducked (−18 to −22 dB under the voice); final lou
 
 ## Step 8: Render and QA
 
-Render with the engine's CLI straight to `creatives/reels/<slug>-<preset>.mp4` (HyperFrames: `npx hyperframes render -o ../../../creatives/reels/<slug>-<preset>.mp4 > ../out/render.log 2>&1; tail -3 ../out/render.log` from inside `projects/<slug>/video/`), then:
+Render straight to `creatives/reels/<slug>-<preset>.mp4`. HyperFrames (other engines: their own CLI):
+```bash
+uv run scripts/render_video.py projects/<slug>/video -o creatives/reels/<slug>-<preset>.mp4 > projects/<slug>/out/render.log 2>&1; tail -4 projects/<slug>/out/render.log
+```
+It uses this machine's GPU when there is one. `--on colab` renders on Google Colab: **only when the user asks**, because it uploads the project and spends their units. Read `references/render-gpu.md` first for Colab, or when the log says `software gpu` or that the GPU cannot be opened. Then:
 ```bash
 QA_DIR=projects/<slug>/out bash scripts/qa_video.sh creatives/reels/<slug>-<preset>.mp4 <preset>
 ```
