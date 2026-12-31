@@ -50,6 +50,31 @@ Ao lado: cinco dos **44 efeitos curados** do dicionário, renderizados pelo pró
 
 ---
 
+## Dois vídeos feitos aqui
+
+Clique na capa para assistir com som.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://eusilvio.github.io/motion-cena/guia/exemplos"><img src="docs/exemplos/google-produtos.jpg" width="100%" alt="Capa do vídeo do Google: capivara e ícones de produtos em volta de um ponto azul"></a>
+
+**Google, o pontinho azul** · 20 s<br>
+O ponto azul do Maps é você. Ele vira cursor, pino, borracha e lacre de envelope, sem corte.
+</td>
+<td width="50%" valign="top">
+<a href="https://eusilvio.github.io/motion-cena/guia/exemplos"><img src="docs/exemplos/anthropic-mesma-forma.jpg" width="100%" alt="Capa do vídeo da Anthropic: uma linha atravessa a foto de um rio e a de uma folha"></a>
+
+**Anthropic, a mesma forma** · 30 s<br>
+Uma linha só atravessa folha, rio, neurônio e cidade. Ela quebra, e mãos de um desenho antigo a realinham.
+</td>
+</tr>
+</table>
+
+Voz, trilha e efeitos da ElevenLabs. Projetos conceituais, não oficiais: sem vínculo com o Google ou a Anthropic. Arquivos e [créditos](creatives/exemplos/CREDITS.md) em `creatives/exemplos/`.
+
+---
+
 ## Cena 01 · Monta o set
 
 ```bash
@@ -638,9 +663,10 @@ motion-cena/
 │   ├── motion-cena/                    # a skill: SKILL.md, references/, assets/, scripts/
 │   └── hyperframes*/, media-use/       # motor de animação (HyperFrames)
 ├── skills-lock.json                    # versão e hash de cada skill do HyperFrames
-├── docs/                               # banner e GIF deste README
+├── docs/                               # site e imagens deste README
 ├── training/dicionario-demo*/          # composições que validam os 44 efeitos curados
 ├── creatives/demos/                    # os efeitos renderizados
+├── creatives/exemplos/                 # os dois vídeos de exemplo
 ├── projects/<slug>/                    # seus projetos em produção          (local)
 └── creatives/{reels,carrossel,post}/   # suas peças finais                   (local)
 ```

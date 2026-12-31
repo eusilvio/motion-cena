@@ -125,6 +125,11 @@ const pt = {
     ] as HeroSfx[],
   },
 
+  examples: {
+    title: "Dois vídeos feitos aqui",
+    lead: "Completos, com narração, trilha e efeitos. Aperte o play e ligue o som.",
+    link: "Ver a ideia e a narração de cada um",
+  },
   ask: {
     title: "Faz o pedido",
     lead: "Fala com o agente como falaria com um editor. Pode escrever em qualquer idioma: o vídeo sai no idioma do pedido.",
@@ -525,6 +530,7 @@ RESULT: PASS (now review the images)`,
   },
 
   links: {
+    examples: "/guia/exemplos",
     guide: "/guia/introducao",
     effects: "/efeitos",
     platforms: "/referencia/plataformas",
@@ -606,6 +612,11 @@ const en: LandingCopy = {
     ],
   },
 
+  examples: {
+    title: "Two videos made here",
+    lead: "Complete, with narration, music and sound effects. Press play and turn the sound on.",
+    link: "See the idea and narration behind each one",
+  },
   ask: {
     title: "Make the request",
     lead: "Talk to the agent the way you would talk to a video editor. Write in any language: the video comes out in the language you wrote in.",
@@ -1006,6 +1017,7 @@ RESULT: PASS (now review the images)`,
   },
 
   links: {
+    examples: "/en/guide/examples",
     guide: "/en/guide/introduction",
     effects: "/en/effects",
     platforms: "/en/reference/platforms",

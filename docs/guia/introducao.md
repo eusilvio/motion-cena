@@ -11,7 +11,7 @@ O motion-cena é um pipeline de vídeo em motion design dirigido por um agente d
 
 ## Por que ele existe
 
-Pedir "faz um vídeo bonito" a um modelo gera animação aleatória, que não conversa com a fala. O motion-cena trabalha como uma produtora pequena: primeiro decide qual história contar, em qual formato e o que cada cena mostra. Só depois anima.
+Pedir "faz um vídeo bonito" a um modelo gera animação aleatória, que não conversa com a fala. O motion-cena trabalha como uma produtora pequena: primeiro decide qual história contar, em qual formato e o que cada cena mostra. Só depois anima. Veja [dois vídeos prontos](/guia/exemplos).
 
 - **A fala manda no tempo.** A locução sai antes da animação. Cada palavra ganha um timestamp, e cada ênfase dispara no quadro em que a palavra é dita.
 - **Uma ideia visual por vídeo.** Cada peça nasce de um dispositivo próprio (uma carteirinha, um painel, uma página), escolhido entre três conceitos. O sistema veta o que repete vídeos anteriores.

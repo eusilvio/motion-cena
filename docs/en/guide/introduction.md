@@ -11,7 +11,7 @@ motion-cena is a motion-design video pipeline driven by a coding agent. You send
 
 ## Why it exists
 
-Asking a model to "make a nice video" produces random animation that has nothing to do with the narration. motion-cena works like a small production company: first it decides which story to tell, in which format and what each scene shows. Only then does it animate.
+Asking a model to "make a nice video" produces random animation that has nothing to do with the narration. motion-cena works like a small production company: first it decides which story to tell, in which format and what each scene shows. Only then does it animate. Watch [two finished videos](/en/guide/examples).
 
 - **The speech sets the timing.** The voiceover comes before the animation. Every word gets a timestamp, and every emphasis fires on the frame where that word is spoken.
 - **One visual idea per video.** Each piece is built around its own device (an ID card, a dashboard, a page), chosen from three concepts. The system vetoes anything that repeats earlier videos.

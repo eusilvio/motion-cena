@@ -50,6 +50,31 @@ Next to this: five of the **44 curated effects** in the effects dictionary, rend
 
 ---
 
+## Two videos made here
+
+Click a cover to watch with sound. Both are narrated in Brazilian Portuguese; the page has the translations.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://eusilvio.github.io/motion-cena/en/guide/examples"><img src="docs/exemplos/google-produtos.jpg" width="100%" alt="Cover of the Google video: a capybara and product icons around a blue dot"></a>
+
+**Google, the little blue dot** · 20 s<br>
+The blue dot in Maps is you. It becomes a cursor, a pin, an eraser and an envelope seal, with no cuts.
+</td>
+<td width="50%" valign="top">
+<a href="https://eusilvio.github.io/motion-cena/en/guide/examples"><img src="docs/exemplos/anthropic-mesma-forma.jpg" width="100%" alt="Cover of the Anthropic video: a line runs through photos of a river and a leaf"></a>
+
+**Anthropic, the same shape** · 30 s<br>
+A single line runs through a leaf, a river, a neuron and a city. It breaks, and hands from an old drawing realign it.
+</td>
+</tr>
+</table>
+
+Voice, music and effects from ElevenLabs. Unofficial concept projects, not affiliated with Google or Anthropic. Files and [credits](creatives/exemplos/CREDITS.md) in `creatives/exemplos/`.
+
+---
+
 ## Scene 01 · Build the set
 
 ```bash
@@ -640,9 +665,10 @@ motion-cena/
 │   ├── motion-cena/                    # the skill: SKILL.md, references/, assets/, scripts/
 │   └── hyperframes*/, media-use/       # animation engine (HyperFrames)
 ├── skills-lock.json                    # version and hash of each HyperFrames skill
-├── docs/                               # banner and GIF for this README
+├── docs/                               # site and images for this README
 ├── training/dicionario-demo*/          # compositions that validate the 44 curated effects
 ├── creatives/demos/                    # the rendered effects
+├── creatives/exemplos/                 # the two example videos
 ├── projects/<slug>/                    # your projects in production        (local)
 └── creatives/{reels,carrossel,post}/   # your final pieces                  (local)
 ```

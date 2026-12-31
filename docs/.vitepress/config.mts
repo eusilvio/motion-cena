@@ -15,6 +15,7 @@ function sidebarPt() {
         { text: "Instalação", link: "/guia/instalacao" },
         { text: "Windows", link: "/guia/windows" },
         { text: "Primeiro vídeo", link: "/guia/primeiro-video" },
+        { text: "Exemplos", link: "/guia/exemplos" },
       ],
     },
     {
@@ -59,6 +60,7 @@ function sidebarEn() {
         { text: "Installation", link: "/en/guide/installation" },
         { text: "Windows", link: "/en/guide/windows" },
         { text: "First video", link: "/en/guide/first-video" },
+        { text: "Examples", link: "/en/guide/examples" },
       ],
     },
     {

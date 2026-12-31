@@ -34,6 +34,12 @@ creatives/*
 creatives/demos/*
 !creatives/demos/dicionario-demo.mp4
 !creatives/demos/dicionario-demo-2.mp4
+# exemplos públicos (cópias leves e créditos)
+!creatives/exemplos/
+creatives/exemplos/*
+!creatives/exemplos/CREDITS.md
+!creatives/exemplos/google-produtos.mp4
+!creatives/exemplos/anthropic-mesma-forma.mp4
 
 # voz gravada (dado biométrico), vídeos de referência, testes, pesquisas
 # (sobem só as demos agnósticas do dicionário de efeitos)

@@ -7,6 +7,7 @@ import PipelineSteps from "./landing/PipelineSteps.vue";
 import TeaserLinks from "./landing/TeaserLinks.vue";
 import CostTimes from "./landing/CostTimes.vue";
 import CopyButton from "./landing/CopyButton.vue";
+import ExampleVideos from "./ExampleVideos.vue";
 import BrandMark from "./agents/BrandMark.vue";
 import { agentLogo } from "./agents/agents";
 import "./landing/landing.css";
@@ -38,6 +39,16 @@ const cloneParts = computed(() => c.value.hero.clone.split(/(?<= )|(?<=github\.c
         <a class="mcl-link" :href="withBase(c.links.guide)">{{ c.hero.guide }}</a>
       </div>
     </HeroSuite>
+
+    <!-- finished videos -->
+    <section class="mcl-sec" :aria-labelledby="`${uid}-examples`">
+      <header class="mcl-sec-head">
+        <h2 :id="`${uid}-examples`" class="mcl-h2">{{ c.examples.title }}</h2>
+        <p class="mcl-sec-lead">{{ c.examples.lead }}</p>
+      </header>
+      <ExampleVideos />
+      <a class="mcl-link examples-link" :href="withBase(c.links.examples)">{{ c.examples.link }}</a>
+    </section>
 
     <!-- what you can ask -->
     <section class="mcl-sec" :aria-labelledby="`${uid}-ask`">
@@ -145,6 +156,11 @@ const cloneParts = computed(() => c.value.hero.clone.split(/(?<= )|(?<=github\.c
 </template>
 
 <style scoped>
+.examples-link {
+  display: inline-block;
+  margin-top: 20px;
+}
+
 /* --- what you can ask: a spoken request beside what comes out --------- */
 .ask-row {
   display: grid;

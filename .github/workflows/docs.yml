@@ -2,7 +2,7 @@ name: Docs
 
 # Builds the documentation site (VitePress, docs/) on every PR that touches it and publishes
 # it to GitHub Pages from main. The site reads the skill's own data (effects dictionary,
-# platform presets) and the demo video, so those paths trigger it too.
+# platform presets) and the demo and example videos, so those paths trigger it too.
 on:
   push:
     branches: [main]
@@ -11,6 +11,7 @@ on:
       - ".agents/skills/motion-cena/references/motion-dictionary/**"
       - ".agents/skills/motion-cena/assets/platforms.json"
       - "creatives/demos/**"
+      - "creatives/exemplos/**"
       - ".github/workflows/docs.yml"
   pull_request:
     paths: *site-paths
