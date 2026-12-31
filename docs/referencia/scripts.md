@@ -29,6 +29,7 @@ Os exemplos abaixo rodam da raiz do repositório. Todo script aceita `--help`.
 | `safe_zone_check.py` | animação | reprova o que entra na zona da interface |
 | `synth_sfx.py` | som | kit de 9 efeitos sonoros sintetizados, offline |
 | `mix_audio.py` | som | mixa voz, efeitos e trilha a −14 LUFS |
+| `render_video.py` | render | renderiza com a GPU desta máquina ou no Google Colab |
 | `qa_video.sh` | render | confere o MP4 e gera a contact sheet |
 | `dc_to_carousel.py` | carrossel | converte as pranchas do Claude Design numa composição local |
 | `render_carousel.py` | carrossel | exporta um PNG por slide, contact sheet e PDF |
@@ -188,6 +189,17 @@ uv run .agents/skills/motion-cena/scripts/mix_audio.py projects/<slug>/timeline.
 Mais sobre som em [Som](/referencia/som).
 
 ## Render e QA
+
+### render_video.py
+
+Renderiza o projeto com a versão do HyperFrames fixada nele. No Linux sem login gráfico (por SSH, por exemplo), abre o acesso à GPU ou mostra o comando que resolve. Com `--on colab`, envia a pasta para uma sessão com GPU, renderiza, baixa o MP4 e encerra a sessão. `--check` mostra o que está pronto, sem renderizar. As outras opções vão direto para o `hyperframes render`.
+
+```bash
+uv run .agents/skills/motion-cena/scripts/render_video.py projects/<slug>/video -o creatives/reels/<slug>-ig-reels.mp4
+uv run .agents/skills/motion-cena/scripts/render_video.py projects/<slug>/video -o creatives/reels/<slug>-ig-reels.mp4 --on colab
+```
+
+Configuração e limites do Colab: [Render com GPU e no Colab](/guia/render-gpu).
 
 ### qa_video.sh
 

@@ -55,6 +55,36 @@ To open the finished videos in Windows, run `explorer.exe creatives` inside the 
 
 If you cloned from Windows earlier and `./setup.sh` fails with `bash\r`, clone again inside WSL.
 
+### Rendering on Google Colab
+
+Colab's command-line tool does not run on native Windows, so set everything up in the Ubuntu terminal (WSL 2), at the project root:
+
+1. Install the tool and create a key just for Colab:
+
+   ```bash
+   sudo apt install -y openssh-client
+   uv tool install google-colab-cli
+   ssh-keygen -t ed25519 -f ~/.ssh/colab_ed25519 -C colab-render
+   ```
+
+2. Install the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install#deb) with the Ubuntu instructions and log in. WSL does not come with a system keyring, and without one Colab's regular login may repeat on every command:
+
+   ```bash
+   gcloud auth application-default login --scopes=openid,https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/userinfo.email,https://www.googleapis.com/auth/colaboratory
+   echo 'export COLAB_AUTH=adc' >> ~/.bashrc
+   source ~/.bashrc
+   ```
+
+   If the browser does not open by itself, copy the link into your Windows browser.
+
+3. Check it. This command creates no session and spends no units:
+
+   ```bash
+   uv run .agents/skills/motion-cena/scripts/render_video.py --check --on colab
+   ```
+
+Open the agent in that same terminal and ask *"render it on Colab"*. Limits and cost: [GPU and Colab rendering](/en/guide/gpu-render).
+
 ## Native PowerShell
 
 ```powershell
@@ -73,6 +103,7 @@ powershell -ExecutionPolicy Bypass -File .\setup.ps1
 ### What does not run natively
 
 - `qa_video.sh` and `analyze_reference.sh` are bash scripts. Claude Code runs both through Git Bash when Git for Windows is installed. Agents that run commands in PowerShell (Codex, Gemini CLI, Copilot CLI) cannot run them.
+- Rendering on Google Colab (`--on colab`) only runs through WSL 2. Rendering on your own machine works natively.
 - The `tools/studio` interface, with chat and preview side by side, does not run on native Windows.
 - `tools/check.sh`, which runs the tests before a PR, is bash too: use Git Bash or WSL.
 

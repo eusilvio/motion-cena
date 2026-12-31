@@ -590,6 +590,7 @@ In `.agents/skills/motion-cena/scripts/`, all run with `uv run` (dependencies de
 | `lint_copy.py` | flags copy that reads like AI (Portuguese rules for now) |
 | `dc_to_carousel.py` · `render_carousel.py` | carousel as PNG and PDF |
 | `safe_zone_check.py` | scans the video and fails anything that enters the platform's interface zone |
+| `render_video.py` | renders with the machine's GPU or on Google Colab (`--on colab`) |
 | `qa_video.sh` | checks canvas, fps, duration, codec and loudness, and builds the contact sheet with the zone painted in |
 </details>
 
