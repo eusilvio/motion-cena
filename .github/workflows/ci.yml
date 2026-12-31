@@ -14,7 +14,8 @@ concurrency:
 jobs:
   check:
     name: tools/check.sh (Linux)
-    runs-on: ubuntu-latest
+    # fixo: o Playwright 1.58 (abaixo) não suporta o Ubuntu 26.04, que virou o ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
