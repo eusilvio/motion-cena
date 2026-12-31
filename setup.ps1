@@ -148,14 +148,14 @@ if (Test-Tool node) {
 ''
 'Agente de código (basta um):'
 $found = $false
-foreach ($a in 'claude', 'codex', 'agy', 'gemini', 'cursor-agent', 'opencode', 'copilot') {
+foreach ($a in 'claude', 'codex', 'agy', 'gemini', 'grok', 'cursor-agent', 'opencode', 'copilot') {
     if (Test-Tool $a) {
         '  ok      {0}' -f $a
         $found = $true
     }
 }
 if (-not $found) {
-    '  nenhum encontrado no PATH (Cursor, Windsurf e Copilot no editor também servem: abra a pasta)'
+    '  nenhum encontrado no PATH (Grok Build, Devin Desktop e Copilot no editor também servem: abra a pasta)'
 }
 
 ''
@@ -260,7 +260,7 @@ if ($ok) {
     "Instale o que falta, abra um terminal novo e rode $self de novo. Depois:"
 }
 '  1. (opcional) Coloque a chave da ElevenLabs em .env.local. Sem ela, a voz sai grátis pelo edge-tts.'
-'  2. Abra seu agente na raiz (claude, codex, agy, Cursor...) e peça, por exemplo: "faz um reels de 30 s explicando juros compostos".'
+'  2. Abra seu agente na raiz (claude, codex, agy, grok...) e peça, por exemplo: "faz um reels de 30 s explicando juros compostos".'
 '     Marca, voz e tom vão no próprio pedido (site, cores, código do produto ou a gravação de quem fala).'
 if ($onWindows) {
     '  3. Para ver o vídeo sendo editado ao vivo, com chat e preview lado a lado: node tools/studio/server.mjs (pelo WSL 2)'

@@ -28,10 +28,10 @@ fi
 echo
 echo "Agente de código (basta um):"
 found=0
-for a in claude codex agy gemini cursor-agent opencode copilot; do
+for a in claude codex agy gemini grok cursor-agent opencode copilot; do
   if command -v "$a" >/dev/null 2>&1; then printf '  ok      %s\n' "$a"; found=1; fi
 done
-[ "$found" -eq 1 ] || echo "  nenhum encontrado no PATH (Cursor, Windsurf e Copilot no editor também servem: abra a pasta)"
+[ "$found" -eq 1 ] || echo "  nenhum encontrado no PATH (Grok Build, Devin Desktop e Copilot no editor também servem: abra a pasta)"
 
 echo
 echo "Pastas locais:"
@@ -117,6 +117,6 @@ else
   echo "Instale o que falta e rode ./setup.sh de novo. Depois:"
 fi
 echo "  1. (opcional) Coloque a chave da ElevenLabs em .env.local. Sem ela, a voz sai grátis pelo edge-tts."
-echo "  2. Abra seu agente na raiz (claude, codex, agy, Cursor...) e peça, por exemplo: \"faz um reels de 30 s explicando juros compostos\"."
+echo "  2. Abra seu agente na raiz (claude, codex, agy, grok...) e peça, por exemplo: \"faz um reels de 30 s explicando juros compostos\"."
 echo "     Marca, voz e tom vão no próprio pedido (site, cores, código do produto ou a gravação de quem fala)."
 echo "  3. Para ver o vídeo sendo editado ao vivo, com chat e preview lado a lado: node tools/studio/server.mjs"

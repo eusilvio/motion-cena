@@ -48,7 +48,7 @@ Ninguém testou ainda no Pro, então não dá para prometer quantos vídeos cabe
 
 ## Limites destes números
 
-- Só Claude Code, com Opus 5.5 (esforço `xhigh` nos dois vídeos, `medium` no carrossel). Codex, Antigravity, Cursor e os outros contam uso de outro jeito e não foram medidos.
+- Só Claude Code, com Opus 5.5 (esforço `xhigh` nos dois vídeos, `medium` no carrossel). Codex, Antigravity, Grok Build e os outros contam uso de outro jeito e não foram medidos.
 - "Custo equivalente na API" é tokens × preço de tabela do Opus 5.5 (por milhão: US$ 4 entrada, US$ 8 escrita de cache de 1 h, US$ 0,20 leitura de cache, US$ 20 saída). Quem usa plano não paga isso por vídeo; o número serve para comparar.
 - Mais rodadas de ajuste, sessão longa, repositório grande para ler, pesquisa na web e esforço mais alto aumentam tokens e minutos.
 - O render rodou só na CPU, com outras sessões abertas na mesma máquina, então os tempos estão um pouco pessimistas. Composições com fotos em tela cheia, desfoque e granulação demoram bem mais (uma de 62 s levou 6 min 20 s).

@@ -5,6 +5,8 @@ export interface Agent {
   company: string;
   /** only when the company has a mark different from the agent's */
   companyLogo?: string;
+  /** previous product name, for whoever still looks for it */
+  formerly?: string;
 }
 
 export const AGENTS: Agent[] = [
@@ -13,8 +15,8 @@ export const AGENTS: Agent[] = [
   { name: "Antigravity", logo: "antigravity", company: "Google", companyLogo: "google" },
   { name: "Gemini CLI", logo: "gemini-cli", company: "Google", companyLogo: "google" },
   { name: "GitHub Copilot", logo: "github-copilot", company: "GitHub", companyLogo: "github" },
-  { name: "Cursor", logo: "cursor", company: "Anysphere" },
-  { name: "Windsurf", logo: "windsurf", company: "Cognition" },
+  { name: "Grok Build", logo: "grok-build", company: "xAI (SpaceX)", companyLogo: "xai", formerly: "Cursor" },
+  { name: "Devin Desktop", logo: "devin", company: "Cognition", formerly: "Windsurf" },
   { name: "OpenCode", logo: "opencode", company: "Anomaly" },
 ];
 

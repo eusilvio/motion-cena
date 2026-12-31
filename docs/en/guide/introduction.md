@@ -43,7 +43,7 @@ The repository ships blank: no brand, voice or persona from anyone. Each video's
 
 ## Under the hood
 
-The animation runs on [HyperFrames](https://github.com/heygen-com/hyperframes), which renders HTML, CSS and GSAP to video. The motion vocabulary comes from a dictionary with 44 curated effects and a catalog of 388, which you can [browse here](/en/effects). The agent can be Claude Code, Codex, Antigravity, Cursor, GitHub Copilot, OpenCode, Windsurf or any other that reads files and runs commands: see [Any agent](/en/guide/agents).
+The animation runs on [HyperFrames](https://github.com/heygen-com/hyperframes), which renders HTML, CSS and GSAP to video. The motion vocabulary comes from a dictionary with 44 curated effects and a catalog of 388, which you can [browse here](/en/effects). The agent can be Claude Code, Codex, Antigravity, Grok Build (formerly Cursor), GitHub Copilot, OpenCode, Devin Desktop (formerly Windsurf) or any other that reads files and runs commands: see [Any agent](/en/guide/agents).
 
 With no API key at all, the whole pipeline runs, with free voice through edge-tts and sound effects synthesized on your machine.
 

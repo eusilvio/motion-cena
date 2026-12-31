@@ -1,6 +1,6 @@
 # motion-cena: instructions for coding agents
 
-This repository is a motion-design pipeline driven by a coding agent (Claude Code, Codex, Antigravity, Cursor, GitHub Copilot, OpenCode, Windsurf or any other). Everything the agent needs is in text files; no tool is exclusive to one agent.
+This repository is a motion-design pipeline driven by a coding agent (Claude Code, Codex, Antigravity, Grok Build (formerly Cursor), GitHub Copilot, OpenCode, Devin Desktop (formerly Windsurf) or any other). Everything the agent needs is in text files; no tool is exclusive to one agent.
 
 ## Language
 

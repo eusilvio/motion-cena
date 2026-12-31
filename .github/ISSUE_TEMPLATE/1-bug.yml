@@ -71,10 +71,10 @@ body:
         - Claude Code
         - Codex
         - Antigravity
-        - Cursor
+        - Grok Build (antes Cursor)
         - GitHub Copilot
         - OpenCode
-        - Windsurf
+        - Devin Desktop (antes Windsurf)
         - Gemini CLI
         - Outro (diga qual em "Mais contexto")
         - Nenhum, rodei o script direto

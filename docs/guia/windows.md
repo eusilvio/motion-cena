@@ -47,7 +47,7 @@ Use o **WSL 2**. Nele o pipeline roda inteiro, igual no Linux. O `setup.ps1` pre
    Em `/mnt/c` cada acesso a arquivo atravessa para o Windows: `npx` e render ficam bem mais lentos, e o preview ao vivo não percebe arquivos editados por programas do Windows.
    :::
 
-5. Instale e abra seu agente no mesmo terminal, na raiz do projeto (`claude`, `codex`, `opencode` ou outro). No VS Code ou no Cursor, rode `code .` ou `cursor .` aqui dentro. O editor abre conectado ao WSL.
+5. Instale e abra seu agente no mesmo terminal, na raiz do projeto (`claude`, `codex`, `opencode` ou outro). No VS Code ou no Grok Build (antes Cursor), rode `code .` ou `cursor .` aqui dentro. O editor abre conectado ao WSL.
 
 ### Onde ficam os vídeos
 

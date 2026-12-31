@@ -43,7 +43,7 @@ O repositório sai zerado: nenhuma marca, voz ou persona de ninguém. A identida
 
 ## Por baixo
 
-A animação roda no [HyperFrames](https://github.com/heygen-com/hyperframes), que renderiza HTML, CSS e GSAP em vídeo. O vocabulário de movimento vem de um dicionário com 44 efeitos curados e um catálogo de 388, que você pode [explorar aqui](/efeitos). O agente pode ser Claude Code, Codex, Antigravity, Cursor, GitHub Copilot, OpenCode, Windsurf ou outro que leia arquivos e rode comandos: veja [Qualquer agente](/guia/agentes).
+A animação roda no [HyperFrames](https://github.com/heygen-com/hyperframes), que renderiza HTML, CSS e GSAP em vídeo. O vocabulário de movimento vem de um dicionário com 44 efeitos curados e um catálogo de 388, que você pode [explorar aqui](/efeitos). O agente pode ser Claude Code, Codex, Antigravity, Grok Build (antes Cursor), GitHub Copilot, OpenCode, Devin Desktop (antes Windsurf) ou outro que leia arquivos e rode comandos: veja [Qualquer agente](/guia/agentes).
 
 Sem nenhuma chave de API o pipeline roda inteiro, com voz grátis pelo edge-tts e efeitos sonoros sintetizados na sua máquina.
 

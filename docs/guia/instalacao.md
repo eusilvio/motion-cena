@@ -13,7 +13,7 @@ description: Requisitos, instalação no Linux, no macOS e no WSL, o setup.sh e 
 | **FFmpeg** com `libx264` e `aac` | render, mixagem de áudio e QA |
 | **[uv](https://docs.astral.sh/uv/)** | roda os scripts Python com as dependências declaradas no próprio arquivo, sem instalar nada no sistema |
 | **Git** | clonar o repositório |
-| **Um agente de código** | Claude Code, Codex, Antigravity, Gemini CLI, OpenCode, Copilot, ou a pasta aberta no Cursor, no Windsurf ou no VS Code com Copilot |
+| **Um agente de código** | Claude Code, Codex, Antigravity, Gemini CLI, OpenCode, Copilot, ou a pasta aberta no Grok Build (antes Cursor), no Devin Desktop (antes Windsurf) ou no VS Code com Copilot |
 
 Nenhuma chave de API é obrigatória.
 
@@ -104,7 +104,7 @@ O `.env.local` está no `.gitignore`. Não cole a chave no chat do agente nem em
 claude      # ou codex, agy, opencode
 ```
 
-Também dá para abrir a pasta no Cursor, no Windsurf ou no VS Code com Copilot. O agente lê o `AGENTS.md` (ou o `CLAUDE.md` e o `GEMINI.md`, que só importam o `AGENTS.md`) e encontra a skill `motion-cena`.
+Também dá para abrir a pasta no Grok Build (antes Cursor), no Devin Desktop (antes Windsurf) ou no VS Code com Copilot. O agente lê o `AGENTS.md` (ou o `CLAUDE.md` e o `GEMINI.md`, que só importam o `AGENTS.md`) e encontra a skill `motion-cena`.
 
 ::: tip Claude Code na primeira sessão
 O Claude Code só carrega skills de `.claude/skills/`. Se você pulou o `setup.sh`, o próprio Claude cria os links na primeira sessão e avisa que as skills nativas valem a partir da sessão seguinte. Nessa primeira, ele lê a skill como documento.

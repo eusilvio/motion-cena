@@ -13,7 +13,7 @@ description: Requirements, installing on Linux, macOS and WSL, setup.sh and the 
 | **FFmpeg** with `libx264` and `aac` | rendering, audio mixing and QA |
 | **[uv](https://docs.astral.sh/uv/)** | runs the Python scripts with the dependencies declared in the file itself, without installing anything system-wide |
 | **Git** | cloning the repository |
-| **A coding agent** | Claude Code, Codex, Antigravity, Gemini CLI, OpenCode, Copilot, or the folder opened in Cursor, Windsurf or VS Code with Copilot |
+| **A coding agent** | Claude Code, Codex, Antigravity, Gemini CLI, OpenCode, Copilot, or the folder opened in Grok Build (formerly Cursor), Devin Desktop (formerly Windsurf) or VS Code with Copilot |
 
 No API key is required.
 
@@ -104,7 +104,7 @@ Fill in only what you will use. Another option is to run `npx -y @elevenlabs/cli
 claude      # or codex, agy, opencode
 ```
 
-You can also open the folder in Cursor, Windsurf or VS Code with Copilot. The agent reads `AGENTS.md` (or `CLAUDE.md` and `GEMINI.md`, which only import `AGENTS.md`) and finds the `motion-cena` skill.
+You can also open the folder in Grok Build (formerly Cursor), Devin Desktop (formerly Windsurf) or VS Code with Copilot. The agent reads `AGENTS.md` (or `CLAUDE.md` and `GEMINI.md`, which only import `AGENTS.md`) and finds the `motion-cena` skill.
 
 ::: tip Claude Code in the first session
 Claude Code only loads skills from `.claude/skills/`. If you skipped `setup.sh`, Claude creates the links itself in the first session and tells you that the native skills apply from the next session. In that first one, it reads the skill as a document.

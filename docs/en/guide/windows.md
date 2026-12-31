@@ -47,7 +47,7 @@ Use **WSL 2**. There the whole pipeline runs, same as on Linux. `setup.ps1` prep
    In `/mnt/c` every file access crosses over to Windows: `npx` and rendering get much slower, and the live preview does not notice files edited by Windows programs.
    :::
 
-5. Install and open your agent in the same terminal, at the project root (`claude`, `codex`, `opencode` or another). For VS Code or Cursor, run `code .` or `cursor .` from here. The editor opens connected to WSL.
+5. Install and open your agent in the same terminal, at the project root (`claude`, `codex`, `opencode` or another). For VS Code or Grok Build (formerly Cursor), run `code .` or `cursor .` from here. The editor opens connected to WSL.
 
 ### Where the videos are
 

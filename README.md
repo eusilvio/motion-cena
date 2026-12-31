@@ -9,7 +9,7 @@
 <p align="center">
   <img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-f2b33d?style=flat-square&labelColor=0f1012">
   <img alt="Motor HyperFrames" src="https://img.shields.io/badge/motor-HyperFrames%20%2B%20GSAP-f2efe8?style=flat-square&labelColor=0f1012">
-  <img alt="Agentes" src="https://img.shields.io/badge/agentes-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Antigravity%20%C2%B7%20Cursor%20%C2%B7%20Copilot-f2efe8?style=flat-square&labelColor=0f1012">
+  <img alt="Agentes" src="https://img.shields.io/badge/agentes-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Antigravity%20%C2%B7%20Grok%20Build%20%C2%B7%20Copilot-f2efe8?style=flat-square&labelColor=0f1012">
   <img alt="Sem chave obrigatória" src="https://img.shields.io/badge/chave%20de%20API-opcional-6fbf73?style=flat-square&labelColor=0f1012">
   <a href="https://github.com/eusilvio/motion-cena/actions/workflows/ci.yml"><img alt="Testes" src="https://img.shields.io/github/actions/workflow/status/eusilvio/motion-cena/ci.yml?branch=main&style=flat-square&label=testes&labelColor=0f1012"></a>
 </p>
@@ -56,7 +56,7 @@ Ao lado: cinco dos **44 efeitos curados** do dicionário, renderizados pelo pró
 git clone https://github.com/eusilvio/motion-cena.git
 cd motion-cena
 ./setup.sh      # confere Node, FFmpeg, uv e o agente; cria as pastas locais e o .env.local
-claude          # ou codex, agy, opencode, ou abre a pasta no Cursor, Windsurf ou VS Code com Copilot
+claude          # ou codex, agy, opencode, ou abre a pasta no Grok Build (antes Cursor), Devin Desktop (antes Windsurf) ou VS Code com Copilot
 ```
 
 Precisa de **Node 22+**, **FFmpeg**, **[uv](https://docs.astral.sh/uv/)** e um agente de código. Sem chave nenhuma o pipeline roda inteiro: voz grátis pelo edge-tts e efeitos sonoros sintetizados na sua máquina. Com `ELEVENLABS_API_KEY` no `.env.local`, a voz sobe de nível (e dá pra clonar a sua).
@@ -104,7 +104,7 @@ Use o **WSL 2**: o pipeline roda inteiro, igual no Linux. O `setup.ps1` prepara 
    npx hyperframes doctor    # confere Chrome e FFmpeg
    ```
 
-5. Instale e abra seu agente no mesmo terminal, na raiz do projeto (`claude`, `codex`, `opencode` ou outro). No VS Code ou no Cursor, rode `code .` ou `cursor .` aqui dentro: o editor abre conectado ao WSL.
+5. Instale e abra seu agente no mesmo terminal, na raiz do projeto (`claude`, `codex`, `opencode` ou outro). No VS Code ou no Grok Build (antes Cursor), rode `code .` ou `cursor .` aqui dentro: o editor abre conectado ao WSL.
 
 Para ver os vídeos prontos no Windows, rode `explorer.exe creatives` ou abra `\\wsl.localhost\Ubuntu-24.04\home\<seu-usuário>\motion-cena` no Explorer. Se você clonou pelo Windows antes e o `./setup.sh` falha com `bash\r`, clone de novo dentro do WSL.
 
@@ -178,7 +178,7 @@ Medido num Intel i5-8265U de 4 núcleos, 11,6 GB de RAM, sem GPU dedicada, Linux
 
 Limites destes números:
 
-- Só Claude Code, com Opus 5.5 (esforço `xhigh` nos dois vídeos, `medium` no carrossel). Codex, Antigravity, Cursor e os outros contam uso de outro jeito e não foram medidos.
+- Só Claude Code, com Opus 5.5 (esforço `xhigh` nos dois vídeos, `medium` no carrossel). Codex, Antigravity, Grok Build e os outros contam uso de outro jeito e não foram medidos.
 - "Custo equivalente na API" é tokens × preço de tabela do Opus 5.5 (por milhão: US$ 4 entrada, US$ 8 escrita de cache de 1 h, US$ 0,20 leitura de cache, US$ 20 saída). Quem usa plano não paga isso por vídeo; o número serve para comparar.
 - Mais rodadas de ajuste, sessão longa (todo pedido relê o histórico, então um vídeo por sessão sai mais barato), repositório grande para ler, pesquisa na web e esforço mais alto aumentam tokens e minutos.
 - O render rodou só na CPU, com outras sessões abertas na mesma máquina, então os tempos estão um pouco pessimistas. Composições com fotos em tela cheia, desfoque e granulação demoram bem mais (uma de 62 s levou 6 min 20 s).
@@ -240,7 +240,7 @@ O pipeline é texto e linha de comando. Qualquer agente que lê arquivos e roda 
 
 | Arquivo | Para quem |
 |---|---|
-| `AGENTS.md` | Codex, Antigravity, Cursor, GitHub Copilot, OpenCode, Windsurf, Amp, Zed e a maioria dos agentes |
+| `AGENTS.md` | Codex, Antigravity, Grok Build (antes Cursor), GitHub Copilot, OpenCode, Devin Desktop (antes Windsurf), Amp, Zed e a maioria dos agentes |
 | `CLAUDE.md` · `GEMINI.md` | só importam o `AGENTS.md` para o Claude Code e o Gemini CLI |
 | `.agents/skills/` | a skill `motion-cena` e as skills oficiais do HyperFrames, na pasta padrão entre agentes |
 | `.claude/skills/` | links só para as 6 skills que o pipeline usa (lista em `.agents/skills/claude-links.txt`), criados pelo `setup.sh` ou pelo próprio Claude na primeira sessão. Cada skill linkada manda a descrição em todo pedido |

@@ -5,7 +5,7 @@ description: How motion-cena works with any coding agent, the entry files and wh
 
 # Any agent
 
-The pipeline is text and the command line. Any agent that reads files and runs terminal commands can direct it: Claude Code, Codex, Antigravity, Cursor, GitHub Copilot, OpenCode, Windsurf, Gemini CLI and others.
+The pipeline is text and the command line. Any agent that reads files and runs terminal commands can direct it: Claude Code, Codex, Antigravity, Grok Build (formerly Cursor), GitHub Copilot, OpenCode, Devin Desktop (formerly Windsurf), Gemini CLI and others.
 
 <AgentLogos />
 
@@ -13,7 +13,7 @@ The pipeline is text and the command line. Any agent that reads files and runs t
 
 | File | For |
 |---|---|
-| `AGENTS.md` | Codex, Antigravity, Cursor, GitHub Copilot, OpenCode, Windsurf, Amp, Zed and most agents |
+| `AGENTS.md` | Codex, Antigravity, Grok Build (formerly Cursor), GitHub Copilot, OpenCode, Devin Desktop (formerly Windsurf), Amp, Zed and most agents |
 | `CLAUDE.md` and `GEMINI.md` | they only import `AGENTS.md`, for Claude Code and Gemini CLI |
 | `.agents/skills/` | the `motion-cena` skill and the official HyperFrames skills, in the folder agents share by convention |
 | `.claude/skills/` | links to the 6 skills the pipeline uses, for Claude Code only |

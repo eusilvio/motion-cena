@@ -1,6 +1,11 @@
 <script setup lang="ts">
+import { computed } from "vue";
+import { useData } from "vitepress";
 import { AGENTS } from "./agents";
 import BrandMark from "./BrandMark.vue";
+
+const { lang } = useData();
+const before = computed(() => (lang.value.startsWith("pt") ? "antes" : "formerly"));
 </script>
 
 <template>
@@ -9,6 +14,7 @@ import BrandMark from "./BrandMark.vue";
       <BrandMark :name="a.logo" class="agent" />
       <span class="name">{{ a.name }}</span>
       <span class="company"><BrandMark v-if="a.companyLogo" :name="a.companyLogo" />{{ a.company }}</span>
+      <span v-if="a.formerly" class="formerly">{{ before }} {{ a.formerly }}</span>
     </li>
   </ul>
 </template>
@@ -46,6 +52,11 @@ import BrandMark from "./BrandMark.vue";
   align-items: center;
   gap: 6px;
   font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--vp-c-text-2);
+}
+.formerly {
+  font-size: 0.8125rem;
   line-height: 1.5;
   color: var(--vp-c-text-2);
 }

@@ -5,7 +5,7 @@ description: Como o motion-cena funciona em qualquer agente de código, os arqui
 
 # Qualquer agente
 
-O pipeline é texto e linha de comando. Qualquer agente que lê arquivos e roda comandos no terminal consegue dirigir: Claude Code, Codex, Antigravity, Cursor, GitHub Copilot, OpenCode, Windsurf, Gemini CLI e outros.
+O pipeline é texto e linha de comando. Qualquer agente que lê arquivos e roda comandos no terminal consegue dirigir: Claude Code, Codex, Antigravity, Grok Build (antes Cursor), GitHub Copilot, OpenCode, Devin Desktop (antes Windsurf), Gemini CLI e outros.
 
 <AgentLogos />
 
@@ -13,7 +13,7 @@ O pipeline é texto e linha de comando. Qualquer agente que lê arquivos e roda 
 
 | Arquivo | Para quem |
 |---|---|
-| `AGENTS.md` | Codex, Antigravity, Cursor, GitHub Copilot, OpenCode, Windsurf, Amp, Zed e a maioria dos agentes |
+| `AGENTS.md` | Codex, Antigravity, Grok Build (antes Cursor), GitHub Copilot, OpenCode, Devin Desktop (antes Windsurf), Amp, Zed e a maioria dos agentes |
 | `CLAUDE.md` e `GEMINI.md` | só importam o `AGENTS.md`, para o Claude Code e o Gemini CLI |
 | `.agents/skills/` | a skill `motion-cena` e as skills oficiais do HyperFrames, na pasta que os agentes compartilham por convenção |
 | `.claude/skills/` | links para as 6 skills que o pipeline usa, só para o Claude Code |
